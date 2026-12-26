@@ -1,6 +1,6 @@
 // In the same scope as the editor: state always denotes a committed round.
 // match stores the partial round, the actual card zones and the undoable log.
-const T=Tabletop, heroes=['zhangliao','simayi','diaochan','huatuo','lvbu','zhanghe'],
+const T=Tabletop, heroes=['zhangliao-v2','simayi','diaochan','huatuo','lvbu','zhanghe-v2'],
   weapons=['qinggang','renwang','jueying','chitu','muniu'],
   skills=['突袭','忍戒 · 极略','离间 · 闭月','青囊 · 急救','狂暴 · 无前','巧变'],
   kinds=['武器','防具','坐骑 +1','坐骑 −1','宝物'],
