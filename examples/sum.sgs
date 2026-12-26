@@ -1,0 +1,8 @@
+// 把 x 逐个转入 y
+let x = 4;
+let y = 3;
+while (x > 0) {
+    x--;
+    y++;
+}
+return y;

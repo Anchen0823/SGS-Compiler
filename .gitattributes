@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.csv -text
+docs/index.html linguist-generated=true
+examples/compiled/** linguist-generated=true

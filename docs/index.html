@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="把类 C 程序编译为三国杀六人牌局，逐轮查看装备移动、标记变化和分支跳转。支持本地编辑、单步运行和导出。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%23007565%22%2F%3E%3Cpath%20d%3D%22M10%2011h16M12%2020h17M10%2029h17%22%20stroke%3D%22white%22%20stroke-width%3D%223.3%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2210%22%20r%3D%223.4%22%20fill%3D%22%23a7f3ce%22%2F%3E%3C%2Fsvg%3E">
+<title>SGS·C  三国杀编译器</title>
+<style>
+:root{--ink:#1d2c39;--ash:#607080;--stroke:#dbe1e4;--teal:#007565;--wash:#e5f5ef;--red:#bc492b;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:system-ui,'PingFang SC','Microsoft YaHei',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f5;color:var(--ink);font:14px/1.6 var(--sans)}header{background:white;border-bottom:1px solid var(--stroke)}
+main,.bar{max-width:1260px;margin:auto;padding:0 28px}.bar,.row,.buttons,.brand,.heading{display:flex;align-items:center;gap:10px}.bar,.heading{justify-content:space-between}.bar{min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.brand svg{width:34px;height:34px}.brand b{font:800 21px/1 var(--mono);letter-spacing:-1px}.brand span{padding-left:12px;border-left:1px solid var(--stroke);font-weight:650;font-size:16px}
+button,select,input{font:inherit;color:inherit;border:1px solid #d3dcdf;background:white;border-radius:8px;padding:7px 12px;cursor:pointer;line-height:1.55}button{white-space:nowrap;font-weight:550}button:hover,select:hover{background:#f2f7f8;border-color:#99adaf}button:disabled{opacity:.45;cursor:default}button.accent{background:var(--teal);color:white;border-color:var(--teal)}button.accent:hover{background:#005e50}button.run{background:#233945;border-color:#233945;color:white}button.run:hover{background:#162931}button.flat{border:none;background:transparent;color:var(--ash);font-size:13px;padding:5px 7px}button.flat:hover{color:var(--teal);background:var(--wash)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #5bcfb1;outline-offset:2px}.small,.muted,small{font-size:13px;color:var(--ash)}.small{font-size:12px}h1,h2,p,h3{margin:0}h1{font-size:clamp(22px,2.3vw,29px);letter-spacing:-.6px}h2{font-size:16px}h3{font-size:14px}h1+p{margin-top:3px}.intro{padding:24px 0 18px;gap:16px;flex-wrap:wrap}.buttons{gap:7px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);gap:16px}.box{background:white;border:1px solid var(--stroke);border-radius:15px;box-shadow:0 3px 5px #253e4b03;overflow:hidden;min-width:0}
+.heading{flex-wrap:wrap;padding:15px 18px}.num,code,pre,.badge,.pill{font-family:var(--mono);font-variant-numeric:tabular-nums}.badge,.pill{display:inline-flex;align-items:center;background:var(--wash);color:var(--teal);font:600 12px/1.7 var(--sans);border-radius:6px;padding:3px 9px}.badge:before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%;margin-right:7px}.bad{color:#a23922;background:#ffefe9}.warn{background:#fff2db;color:#995516}
+.editor{display:flex;flex-direction:column}.edit{display:flex;flex:1;position:relative;background:#142735;min-height:310px;overflow:hidden;color:#eff6fd;--lh:26px;--ef:15px}.gutter,.syntax,.source{font:var(--ef)/var(--lh) var(--mono);white-space:pre;tab-size:4;letter-spacing:0;font-variant-ligatures:none;text-align:left;margin:0;padding:16px 14px;border:0;border-radius:0}.gutter{width:43px;padding:16px 8px 16px 0;text-align:right;color:#839baa;position:absolute;inset:0 auto 0 0;overflow:hidden;font-size:12px;background:#10212e;border-right:1px solid #213947}.gutter div,.syntax div{height:var(--lh)}.gutter .selected{color:#83f0c9;font-weight:bold}.syntax,.source{position:absolute;left:43px;top:0;width:calc(100% - 43px);height:100%;background:transparent}.source{color:transparent;caret-color:white;resize:none;outline:0;z-index:1;overflow:auto;-webkit-text-fill-color:transparent}.syntax{overflow:hidden;pointer-events:none}.source::selection{background:#63baf357}.syntax .selected{background:#24514f;box-shadow:-14px 0 #24514f,14px 0 #24514f;border-left:0}.syntax .err{background:#75382e;box-shadow:-14px 0 #75382e,14px 0 #75382e}.keyword{color:#94bcff}.literal{color:#ffcc87}.comment{color:#83a399}.editfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 15px;color:#bed4df;font-size:12px;background:#10212e}.editfoot button{padding:6px 15px;background:#81e6c6;color:#103b34;border:none;font-size:14px}.error{padding:10px 16px;color:#9d3523;background:#ffede6;overflow-wrap:anywhere}.vars{padding:14px 18px;min-height:82px}.varline{display:flex;flex-wrap:wrap;gap:8px;padding-top:7px}.variable{padding:5px 10px;background:#f1f5f6;border-radius:7px;overflow-wrap:anywhere;max-width:100%;font-family:var(--mono);color:#314653}.variable strong{color:var(--teal)}.varline .pill{font-family:var(--mono);font-size:15px;overflow-wrap:anywhere;max-width:100%}.vm{padding:0 18px 16px}.vm .heading{padding:15px 0}.metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}.metric{background:#f4f6f7;border-radius:10px;padding:10px 14px;min-width:0}.metric span{font-size:12px;color:#576975}.metric b{font:650 clamp(19px,2vw,25px)/1.5 var(--mono);display:block;overflow:auto;scrollbar-width:thin}.metric:first-child{background:var(--wash)}.metric:first-child b{color:#006457;letter-spacing:1px}.metric:last-child b{color:var(--red)}
+.board{margin:13px 0 9px;width:100%;border-spacing:0;table-layout:fixed;text-align:center}.board td,.board th{font-size:13px;padding:3px 0;height:29px}.board th{font-weight:500;color:var(--ash);font-size:12px}.board :is(th,td):first-child{text-align:left;width:85px}.board td{border-top:1px solid #eef1f2}.chip{display:inline-block;width:16px;height:16px;border-radius:100%;border:1px solid #e0e7ea;background:#f6f8f8;vertical-align:middle}.chip.on{background:#446477;border-color:#446477}.chip.from{background:var(--red);border-color:var(--red)}.chip.to{outline:1.5px dashed var(--red);background:#fff5ec;border-color:transparent;outline-offset:-1px}.board tr.active{background:#fff6ee;color:#a64523}.act{border-radius:9px;background:#f3f6f7;padding:11px 13px;min-height:102px;overflow-wrap:anywhere}.act strong{font-size:15px}.act .row{flex-wrap:wrap;gap:6px}.act p{margin-top:4px;font-size:13px;color:#4b5c68}.act .jump{color:#954225}.act.done{background:var(--wash)}.act.done strong{color:#00614c}.act.done p{color:#1b665b}.toolbar{display:flex;gap:6px;margin-top:13px;flex-wrap:wrap}.toolbar button{flex:auto;padding:8px 9px}.wide{margin:16px 0}.stats{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--ash);font-size:13px}.stats b{color:var(--ink)}.search{width:152px;cursor:text;padding:5px 10px;font-size:13px}.scroll{overflow:auto;max-height:320px}.data{border-collapse:separate;border-spacing:0;width:100%;text-align:left;white-space:nowrap}.data th,.data td{padding:9px 16px;border-bottom:1px solid #ecf0f1;font-size:13px}.data th{background:#f4f6f6;color:#62717c;position:sticky;top:0;z-index:1;font-size:12px;font-weight:550}.data tr.now{background:#e7f7f0;color:#07594c}.data tr.now td:first-child{box-shadow:inset 3px 0 var(--teal)}.data small{display:block;font-size:12px}.data .mono{font-family:var(--mono);font-weight:600}.data code{white-space:pre-wrap;overflow-wrap:anywhere}.data td:nth-child(2){min-width:140px;max-width:300px;white-space:normal}.chosen{color:#006354;font-weight:700;text-decoration:underline;text-underline-offset:3px}.legend{padding:11px 18px;border-top:1px solid var(--stroke)}details{padding:13px 18px}details+details{border-top:1px solid var(--stroke)}summary{cursor:pointer;font-weight:600}details p,details li{padding:4px 0;line-height:1.75}details p:first-of-type{margin-top:7px}details code{background:#f1f4f5;padding:2px 4px;white-space:pre-wrap;overflow-wrap:anywhere}details ol{padding-left:20px;margin:4px 0}footer{text-align:center;padding:4px 0 24px}.stale{opacity:.53}#live{margin-top:7px;font-size:13px;overflow-wrap:anywhere}#live:empty{display:none}#entry{overflow-wrap:anywhere}#activeLine{overflow-wrap:anywhere;max-width:100%}.inrow{padding:0 18px 14px}.actions-right{margin-left:auto}
+@media(max-width:930px){.layout{grid-template-columns:minmax(0,1fr)}main,.bar{padding-left:18px;padding-right:18px}.edit{min-height:285px}.toolbar{position:static}.editor{min-height:auto}.vm{padding-bottom:16px}.intro{padding:16px 0}.intro .muted{font-size:13px}}
+@media(max-width:550px){main,.bar{padding-left:10px;padding-right:10px}.bar{gap:6px;min-height:54px}.brand{gap:7px}.brand svg{width:27px;height:27px}.brand span{font-size:14px;padding-left:7px}.brand b{font-size:18px}.bar button{font-size:12px;padding:6px}.heading{padding:12px}.intro{gap:9px}.intro .buttons{width:100%}.intro select{flex:1;max-width:calc(100% - 88px)}.intro h1{font-size:21px}.layout{gap:12px}.edit{--lh:23px;--ef:14px;min-height:243px}.gutter{width:32px}.syntax,.source{left:32px;width:calc(100% - 32px);padding:12px 9px}.gutter{padding-top:12px}.vars{padding:10px 12px;min-height:65px}.vm{padding:0 11px 12px}.vm .heading{padding:12px 0}.metric{padding:8px}.metrics{gap:5px}.metric span{font-size:11px}.metric b{font-size:18px}.board :is(td,th):first-child{width:61px}.board td,.board th{font-size:11px;height:26px}.board th{line-height:1.2}.toolbar button{font-size:13px;padding:8px 7px}.stats{gap:8px}.data th,.data td{padding:8px}.inrow{padding:0 12px 10px}.wide{margin:12px 0}.wide .buttons{gap:5px}.wide .heading{gap:7px}.search{width:132px}.actions-right{margin-left:0}.editfoot{padding:8px 11px}.legend{padding:10px 12px}}
+footer a{color:var(--teal);text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#007565"/><path d="M10 11h16M12 20h17M10 29h17" stroke="white" stroke-width="3.3" stroke-linecap="round"/><circle cx="30" cy="10" r="3.4" fill="#a7f3ce"/></svg><b>SGS·C</b><span>三国杀编译器</span></div><div class="buttons"><button id="help" class="flat">语法手册</button><button id="save">保存源码</button></div></div></header>
+<main>
+<div class="row intro"><div><h1>把代码编译成三国杀局面</h1><p class="muted">五件装备记录执行位置，忍和暴怒保存数据。每轮由张郃移动一件装备。</p></div><div class="buttons actions-right"><select id="examples" aria-label="程序示例"></select><button id="import">打开文件</button><input type="file" id="upload" accept=".sgs,.txt" hidden></div></div>
+<div class="layout">
+<section class="box editor"><div class="heading"><h2>源程序</h2><div class="buttons"><span id="mode" class="small"></span><span class="badge" id="status">待编译</span></div></div>
+<div class="edit"><div id="gutter" class="gutter" aria-hidden="true"></div><div id="syntax" class="syntax" aria-hidden="true"></div><textarea id="src" class="source" aria-label="源程序" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" wrap="off"></textarea></div>
+<div class="editfoot"><span id="hint">Ctrl / ⌘ + Enter 编译</span><button id="compile">编译程序</button></div>
+<div class="error" role="alert" id="error" hidden></div>
+<div class="vars"><div class="row"><h3>变量</h3><span class="small" id="boundary"></span></div><div class="varline" id="vars"></div></div>
+</section>
+<section class="box vm" id="vm"><div class="heading"><h2>局面调试</h2><span id="ticks" class="num muted">0 轮</span></div>
+<div class="metrics"><div class="metric"><span>装备布局 · PC</span><b id="pc"></b></div><div class="metric"><span>神司马懿 · 忍</span><b id="a"></b></div><div class="metric"><span>神吕布 · 暴怒</span><b id="r"></b></div></div>
+<table class="board" aria-label="装备持有者与下一次移动"><thead><tr><th>装备 / 座次</th><th>张辽</th><th>司马懿</th><th>貂蝉</th><th>华佗</th><th>吕布</th><th>张郃</th></tr></thead><tbody id="board"></tbody></table>
+<div id="act" class="act"><div class="row"><strong id="op"></strong><code id="activeLine" class="small"></code></div><p id="detail"></p><p id="jump" class="jump"></p></div>
+<div class="toolbar"><button id="reset">重置</button><button id="back">上一步</button><button id="step">下一轮</button><button id="stmt">下一语句</button><button class="run" id="run">运行到停机</button></div>
+<div id="live" role="status"></div>
+</section></div>
+<section class="box wide" id="tableBox">
+<div class="heading"><div class="row"><h2>装备跳转表</h2><button class="flat" id="locate">定位当前行</button></div><div class="buttons"><input id="search" class="search" type="search" placeholder="搜布局或 L4" aria-label="筛选装备布局、动作或源码行"><button id="csv">策略 CSV</button><button id="trace">逐轮 CSV</button><button id="json">导出 JSON</button></div></div>
+<div class="inrow"><div class="stats" id="stats"></div><div class="small" id="entry"></div><div class="small" id="traceInfo" role="status"></div></div>
+<div class="scroll" id="scroll"><table class="data"><thead><tr><th>布局</th><th>源码</th><th>动作</th><th>固定 / 零分支</th><th>正数分支</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="legend small">布局数字从左至右对应青釭剑、仁王盾、绝影、赤兔、木牛流马。数字 1–6 按张辽、神司马懿、貂蝉、华佗、神吕布、张郃排列。实心圆表示持有，橙色虚线圈表示移入。</div>
+</section>
+<section class="box wide">
+<details id="manual"><summary>语法手册与运行限制</summary>
+<p>用 <code>let x = 4;</code> 声明非负整数，变量名可以是中文。开头连续的常量声明直接设置初始标记。省略初值时默认为 0。语句以分号或换行分隔，支持 <code>//</code>、<code>#</code> 和块注释。</p>
+<p>允许 <code>x++</code>、<code>x--</code>、<code>x += 3</code>、<code>x -= y</code>、<code>x *= 2</code>、<code>z = x * y</code>。减法最低到零。每个表达式至多包含一次加、减或乘，复合赋值的右侧只能是一个常量或变量。变量在最外层声明。</p>
+<p>用 <code>while (x) { … }</code>、<code>if (x == 0) { … } else { … }</code> 控制流程，必须写花括号。比较符号支持 ==、!=、&gt;、&gt;=、&lt;、&lt;=，左边是变量，右边是 0–32 的整数。允许嵌套、break、continue、return 和 halt。运行到程序末尾也会停止。</p>
+<p>直接模式用忍保存第一个变量，暴怒的一半保存第二个。多于两个寄存器时，按顺序用 2、3、5、7 等素数的指数存储变量，忍是各素数幂的乘积，暴怒作临时空间。编译器分配的临时变量也计入 8 个寄存器的上限。执行期常量展开最多 256 次。程序过大或无法安排装备路径时会给出提示。</p>
+<p>「下一语句」执行到下一个语句入口或停机行。循环每次判断都占一个入口。「上一步」撤销最近一次按钮操作，最多 100 次。「运行到停机」会在可证明判零结果不变时批量重复循环。每次最多运行 10¹² 轮，可暂停、续跑。到达限额不能证明死循环。多变量程序的轮数可能随数值呈指数增长。</p>
+</details>
+<details><summary>如何在牌局中执行</summary>
+<p id="common"></p>
+<ol><li>使用规则集 3.0 的标张辽主公、神司马懿、标貂蝉、标华佗、神吕布、张郃。场上只有指定五件装备，木牛流马不存牌。按初始布局与标记装入程序，再从张辽的回合开始。</li>
+<li>「忍 +1」时司马懿从两张摸到四张，弃一得忍。其他行被突袭后只有一张，摸至三张。「忍 −1」时尚无完杀才发动极略取得完杀。</li>
+<li>「暴怒 +1」由离间制造一次决斗，目标神吕布不出杀，受伤后由华佗补回。两轮增加两枚才相当于第二计数器加一。「暴怒 −2」时神吕布尚无无双才发动无前，目标张辽。</li>
+<li>测试行不改变标记，分别按零或正数跳转。中间移位只维持手牌循环和搬动装备。每次移动保证只有一个数字变化。返回行读取数据，常量返回值直接记在该行。</li></ol>
+<p>每个程序生成自己的只读策略表。JSON 含起始状态、策略、编码和源码，策略 CSV 用于查看跳转，逐轮 CSV 从初始局面记录每一轮的动作和前后状态，最多 10,000 轮或约 400 万字符。模型允许无限记数，需要六人按表操作。这里模拟手牌循环所对应的标记和装备变化，未连接实际游戏客户端。</p></details>
+</section><footer class="small">SGS·C 1.0　·　六人身份局抽象模型　·　本地运行　·　<a href="https://github.com/Anchen0823/SGS-Compiler" target="_blank" rel="noopener noreferrer">GitHub 源码</a></footer></main>
+<script>/* SGS-C · a tiny natural-number language targeting public Sanguosha layouts.
+   All source is parsed as data. No eval, external packages or network calls. */
+'use strict';
+const SGSC = (function(){
+const seats = ['标张辽','神司马懿','标貂蝉','标华佗','神吕布','张郃'];
+const items = ['青釭剑','仁王盾','绝影','赤兔','木牛流马'];
+const primes = [2,3,5,7,11,13,17,19];
+const desc = {N:'合流',J:'语句入口', T:'移动装备', H:'停机', ZA:'测试忍',ZB:'测试暴怒','A+':'忍 +1','A-':'忍 −1','R+':'暴怒 +1','B-':'暴怒 −2'};
+const rules = { N:'保持标记，合并跳转路径。',
+  'A+':'张辽正常摸牌。神司马懿摸到四张，弃一张得一忍。',
+  'A-':'神司马懿用极略取得完杀，消耗一忍。',
+  'R+':'貂蝉离间，张辽对神吕布决斗。吕布不出杀，受伤得一暴怒，华佗青囊补回。',
+  'B-':'神吕布对张辽发动一次无前，消耗两枚暴怒。',
+  J:'保持标记，进入本条语句的执行步骤。',
+  T:'保持标记，沿装备路径前进一格。',
+  ZA:'张郃查看忍标记是否为零。测试不消耗标记。',
+  ZB:'张郃查看暴怒标记是否为零。测试不消耗标记。',
+  H:'保持布局并读出结果。停机行不再消耗轮数。'
+};
+const shared = '六人按座次行动，初始满血，神司马懿已觉醒。每轮开始手牌为 4、2、3、3、5、4。除忍加一外，张辽均突袭取神司马懿一张。其余行动按表，所有人放弃无关行动，只弃手牌。张郃末位发动两次巧变，先跳过摸牌，取张辽和神司马懿各一张，再跳过出牌，移动指定装备。停机时停止执行。';
+function check(ok,msg){if(!ok)throw new Error(msg);}
+function issue(t,msg){
+  const err=new Error('第 '+t.line+' 行，第 '+t.col+' 列 · '+msg);
+  err.line=t.line; err.col=t.col; throw err;
+}
+const words=new Set(['let','var','if','else','while','return','break','continue','halt']);
+function parse(source){
+  check(typeof source==='string'&&source.length<=20000,'源码须在 20,000 个字符以内。');
+  const toks=[]; let line=1,col=1;
+  const re=/\s+|\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/|[\p{L}_][\p{L}\p{N}_]*|\d+|\+\+|--|\+=|-=|\*=|==|!=|<=|>=|[+*\-(){};=<>]|./gu;
+  for(const m of source.matchAll(re)){
+    const s=m[0];
+    if(!/^(?:\s|\/\/|#|\/\*)/.test(s))toks.push({s,line,col,pos:m.index});
+    const ls=s.split('\n'); line+=ls.length-1; col=ls.length===1?col+s.length:ls.at(-1).length+1;
+  }
+  toks.push({s:'',line,col,pos:source.length});
+  let k=0,declared=[],seed=[],names=new Map(),loading=true,sid=0;
+  const cur=()=>toks[k], at=s=>cur().s===s, eat=s=>at(s)?(k++,true):false;
+  function need(s){if(!eat(s))issue(cur(),'这里需要 '+s+'。');}
+  function id(){
+    const t=cur();
+    if(!/^[\p{L}_]/u.test(t.s)||words.has(t.s))issue(t,'请写变量名。');
+    k++;return t;
+  }
+  function num(){
+    const t=cur();if(!/^\d+$/.test(t.s))issue(t,'这里需要非负整数。');
+    if(t.s.length>60)issue(t,'整数字面量最多 60 位。');
+    k++;return BigInt(t.s);
+  }
+  function ref(t){if(!names.has(t.s))issue(t,'变量 '+t.s+' 尚未声明，请先用 let 声明。');return names.get(t.s);}
+  function atom(){return /^\d/.test(cur().s)?{n:num()}:{v:ref(id())};}
+  function expr(){
+    const a=atom();
+    if(['+','-','*'].includes(cur().s)){const op=toks[k++].s;return {a,op,b:atom()};}
+    return {a};
+  }
+  function condition(){
+    const par=eat('('),v=ref(id()); let op='!=',n=0n;
+    if(['!=','==','>=','<=','>','<'].includes(cur().s)){op=toks[k++].s;n=num();}
+    if(n>32n)issue(toks[k-1],'条件比较常量最多为 32。');
+    if(par)need(')');
+    return {v,op,n:Number(n)};
+  }
+  function end(){
+    if(eat(';')||at('}')||at('')||cur().line>toks[k-1].line)return;
+    issue(cur(),'请用分号或换行结束语句。表达式最多含一个二元运算。');
+  }
+  function block(depth,loops){
+    if(depth>30)issue(cur(),'嵌套过深。');
+    const out=[];
+    if(depth)need('{');
+    while(!at('')&&!at('}')){
+      if(eat(';'))continue;
+      const t=cur(),node={line:t.line,col:t.col,id:++sid};
+      if(sid>360)issue(t,'语句过多，请拆小程序。');
+      if(at('if')||at('while')){
+        loading=false;node.kind=toks[k++].s;node.cond=condition();
+        node.text=source.slice(t.pos,toks[k-1].pos+toks[k-1].s.length).trim();
+        node.y=block(depth+1,loops+(node.kind==='while'?1:0));node.no=[];
+        if(node.kind==='if'&&eat('else'))node.no=block(depth+1,loops);
+      }else{
+        if(at('break')||at('continue')){
+          if(!loops)issue(t,'只能在循环内使用 '+t.s+'。');
+          node.kind=toks[k++].s;
+        }else if(eat('return')){
+          node.kind='return'; node.e=expr();
+        }else if(eat('halt'))node.kind='halt';
+        else{
+          let dec=eat('let')||eat('var');
+          const name=id();
+          if(!dec&&!depth&&!names.has(name.s)&&at('='))dec=true;
+          if(dec){
+            if(depth)issue(name,'请在最外层声明变量。');
+            if(names.has(name.s))issue(name,'重复声明 '+name.s+'。');
+            node.kind='assign';node.e=eat('=')?expr():{a:{n:0n}};
+            node.var=declared.length;names.set(name.s,node.var); declared.push(name.s);seed.push(0n);
+            if(declared.length>primes.length)issue(t,'最多 8 个变量，含编译器临时变量。');
+            if(loading&&!node.e.op&&node.e.a.n!==undefined){
+              seed[node.var]=node.e.a.n;end();continue;
+            }
+          }else{
+            node.var=ref(name); node.kind='assign';
+            const op=cur().s;
+            if(eat('++')||eat('--'))node.e={a:{v:node.var},op:op[0],b:{n:1n}};
+            else if(eat('+=')||eat('-=')||eat('*='))node.e={a:{v:node.var},op:op[0],b:atom()};
+            else if(eat('='))node.e=expr();
+            else issue(cur(),'需要赋值或自增、自减运算。');
+          }
+        }
+        end();node.text=source.slice(t.pos,toks[k-1].pos+toks[k-1].s.length).trim();
+        loading=false;
+      }
+      out.push(node);
+    }
+    if(depth)need('}');
+    return out;
+  }
+  const body=block(0,0);
+  if(!at(''))issue(cur(),'多余的右花括号。');
+  if(!sid)issue(cur(),'请输入程序。');
+  return {body,declared,seed,line};
+}
+
+// Register graph. A node is one increment, saturating decrement, test, or label.
+// Compile continuations first so break, continue and backward arcs are explicit.
+function lower(ast){
+  const nodes=[],n=ast.declared.length;
+  let count=n,owner={line:ast.line,text:'程序结束',id:0,col:1};
+  function put(op,i,to,out){
+    if(nodes.length>=2500)issue(owner,'展开后的程序过大。试试用循环替代大常量。');
+    nodes.push({op,i,to,out,owner});return nodes.length-1;
+  }
+  function tmp(k){count=Math.max(count,n+k+1); if(count>8)issue(owner,'含临时量超过 8 个寄存器。');return n+k;}
+  const inc=(i,to)=>put('+',i,[to]), dec=(i,to)=>put('-',i,[to]);
+  function rep(i,op,num,to){
+    if(num>256n)issue(owner,'执行期常量最多为 256。较大的输入可写在开头的 let 中。');
+    for(let j=0;j<Number(num);j++)to=op==='+'?inc(i,to):dec(i,to);
+    return to;
+  }
+  // Consume x, executing the supplied unit operation once per decrement.
+  function drain(x,unit,to){
+    const head=put('?',x,[to,0]);nodes[head].to[1]=dec(x,unit(head));return head;
+  }
+  const clear=(x,to)=>drain(x,z=>z,to);
+  const move=(x,y,to)=>drain(x,z=>inc(y,z),to);
+  // Copy while preserving x. The scratch register starts and ends at zero.
+  function walk(x,unit,temp,to){
+    return drain(x,z=>inc(temp,unit(z)),move(temp,x,to));
+  }
+  function addAtom(dst,u,sign,slot,to){
+    if(u.n!==undefined)return rep(dst,sign,u.n,to);
+    return walk(u.v,z=>sign==='+'?inc(dst,z):dec(dst,z),tmp(slot),to);
+  }
+  function fresh(dst,e,slot,to){
+    const {a,op,b}=e;
+    if(!op)return addAtom(dst,a,'+',slot,to);
+    if(op==='+'||op==='-')return addAtom(dst,a,'+',slot,addAtom(dst,b,op,slot,to));
+    if(a.n!==undefined&&b.n!==undefined)return rep(dst,'+',a.n*b.n,to);
+    if(a.n!==undefined||b.n!==undefined){
+      const x=a.n===undefined?a:b, c=a.n===undefined?b.n:a.n;
+      return walk(x.v,z=>rep(dst,'+',c,z),tmp(slot),to);
+    }
+    // x*x needs a distinct stable copy for the inner loop.
+    if(a.v===b.v){
+      const cp=tmp(slot);
+      const body=walk(cp,z=>addAtom(dst,b,'+',slot+2,z),tmp(slot+1),clear(cp,to));
+      return addAtom(cp,a,'+',slot+1,body);
+    }
+    return walk(a.v,z=>addAtom(dst,b,'+',slot+1,z),tmp(slot),to);
+  }
+  function assign(dst,e,to){
+    let {a,b,op}=e;
+    if(!op&&a.v===dst)return to;
+    if(op==='+'&&b.v===dst)[a,b]=[b,a];
+    if(a.v===dst&&(op==='+'||op==='-')&&b.v!==dst)return addAtom(dst,b,op,0,to);
+    if(op==='-'&&a.v===dst&&b.v===dst)return clear(dst,to);
+    if(op==='*'&&b.v===dst)[a,b]=[b,a];
+    if(a.v===dst&&op==='*'&&b.n!==undefined){
+      const t=tmp(0);
+      return drain(dst,z=>rep(t,'+',b.n,z),move(t,dst,to));
+    }
+    if(a.v===dst||b?.v===dst){
+      const t=tmp(0); return fresh(t,e,1,clear(dst,move(t,dst,to)));
+    }
+    return clear(dst,fresh(dst,e,0,to));
+  }
+  function compare(c,y,no){
+    const {v,op,n}=c;
+    const ok=x=>({'==':x===n,'!=':x!==n,'>':x>n,'<':x<n,'>=':x>=n,'<=':x<=n})[op];
+    // At level j, exactly j units have been borrowed. Restore them on both exits.
+    const yes=[y],neg=[no];
+    for(let k=1;k<=n;k++){yes.push(inc(v,yes[k-1]));neg.push(inc(v,neg[k-1]));}
+    const exit=(x,j)=>(ok(x)?yes:neg)[j];
+    let next=exit(n+1,n);
+    for(let j=n;j>=0;j--)next=put('?',v,[exit(j,j),j===n?next:dec(v,next)]);
+    return next;
+  }
+  function seq(body,next,ctx){
+    for(let k=body.length-1;k>=0;k--){
+      const s=body[k];owner=s;
+      if(s.kind==='halt'||s.kind==='return'){
+        const e=s.e;
+        if(!e||!e.op){next=put('H',0,[],e?.a);continue;}
+        const dst=tmp(0);
+        next=fresh(dst,e,1,put('H',0,[],{v:dst}));
+      }else if(s.kind==='assign')next=assign(s.var,s.e,next);
+      else if(s.kind==='break')next=ctx.exit;
+      else if(s.kind==='continue')next=ctx.head;
+      else if(s.kind==='while'){
+        const head=put('J',0,[0]),yes=seq(s.y,head,{head,exit:next});
+        owner=s;nodes[head].to=[compare(s.cond,yes,next)];next=head;continue;
+      }else{
+        const yes=seq(s.y,next,ctx),no=seq(s.no,next,ctx);
+        owner=s;next=compare(s.cond,yes,no);
+      }
+      next=put('J',0,[next]);
+    }
+    return next;
+  }
+  const entry=seq(ast.body,put('H',0,[]),null);
+  return {nodes,entry,count};
+}
+// Expand to the only arithmetic that the six seats can realize. A test never
+// consumes a token. Reading B is legal only after both R+ rounds finish.
+function micro(ir){
+  const g=Array(ir.nodes.length);let owner;
+  function set(k,op,...to){g[k]={op,to,owner};return k;}
+  function emit(op,...to){return set(g.length,op,...to);}
+  function times(k,to){while(k--)to=emit('A+',to);return to;}
+  function restore(p,end){
+    const head=emit('ZB');
+    return set(head,'ZB',end,emit('B-',times(p,head)));
+  }
+  function reachable(graph,entry){
+    const seen=new Set([entry]);
+    for(const v of seen)for(const w of graph[v].to)seen.add(w);
+    return [...seen];
+  }
+  const order=reachable(ir.nodes,ir.entry);
+  for(const k of order){
+    const node=ir.nodes[k],{op,i,to}=node;owner=node.owner;
+    if(op==='J'||op==='H'){
+      set(k,op,...to);
+      if(node.out)g[k].out=node.out.v!==undefined?{v:node.out.v}:{n:String(node.out.n)};
+    }else if(ir.count<=2){
+      const z=i?'ZB':'ZA';
+      if(op==='?')set(k,z,...to);
+      if(op==='+')i?set(k,'R+',emit('R+',to[0])):set(k,'A+',to[0]);
+      if(op==='-')set(k,z,to[0],emit(i?'B-':'A-',to[0]));
+    }else{
+      const p=primes[i];
+      const carry=emit('R+',emit('R+',k));
+      if(op==='+'){
+        set(k,'ZA',restore(p,to[0]),emit('A-',carry));
+      }else{
+        // At a test with residue j the original N equals A + p*B + j.
+        // If j!=0, the exponent was zero; saturated subtraction restores N.
+        const exact=op==='?'?restore(p,to[1]):restore(1,to[0]);
+        const other=restore(p,to[0]),rem=[other];
+        for(let j=1;j<p;j++)rem.push(emit('A+',rem[j-1]));
+        let next=carry;
+        for(let j=p-1;j>=0;j--){
+          const d=emit('A-',next);
+          next=j===0?set(k,'ZA',exact,d):emit('ZA',rem[j],d);
+        }
+      }
+    }
+    if(g.length-ir.nodes.length>5000)issue(owner,'素数展开后程序过大，请减少变量或简化表达式。');
+  }
+  // A bounded incoming degree prevents a shared exit exhausting its 25 neighbors.
+  const byTarget=new Map();
+  for(const k of reachable(g,ir.entry))g[k].to.forEach((v,j)=>{
+    if(!byTarget.has(v))byTarget.set(v,[]);
+    byTarget.get(v).push([k,j]);
+  });
+  for(let [target,links] of byTarget){
+    owner=g[target].owner;
+    while(links.length>8){
+      const group=[];
+      for(let i=0;i<links.length;i+=8){
+        const hub=emit('N',target);
+        for(const [k,j] of links.slice(i,i+8))g[k].to[j]=hub;
+        group.push([hub,0]);
+      }
+      links=group;
+    }
+  }
+  const seq=reachable(g,ir.entry),idx=new Map(seq.map((v,i)=>[v,i]));
+  check(seq.length<=3000,'控制节点超过 3,000 个，请减少常量展开或临时变量。');
+  return seq.map(v=>({...g[v],to:g[v].to.map(w=>idx.get(w))}));
+}
+const P=[1296,216,36,6,1],CAP=7776;
+const layoutID=x=>P.map(p=>Math.floor(x/p)%6+1).join('');
+const start=0*1296+1*216+2*36+3*6+4;
+function near(v,f){
+  for(const p of P){
+    const digit=Math.floor(v/p)%6;
+    for(let a=1;a<6;a++)if(f(v+((digit+a)%6-digit)*p))return true;
+  }
+  return false;
+}
+function move(a,b){
+  let k=-1;
+  for(let j=0;j<5;j++)if(a[j]!==b[j]){check(k<0,'一次移动改变了多件装备。');k=j;}
+  check(k>=0,'装备没有移动。');
+  return {slot:k,from:Number(a[k]),to:Number(b[k]),text:items[k]+' '+a[k]+' → '+b[k]};
+}
+function route(g){
+  const edges=[];const indeg=new Uint16Array(g.length);
+  g.forEach((n,v)=>n.to.forEach((w,j)=>{edges.push([v,j,w]);indeg[w]++;}));
+  edges.sort((a,b)=>indeg[b[2]]-indeg[a[2]]);
+  let work=0;
+  for(let attempt=0;attempt<10;attempt++){
+    const used=new Uint8Array(CAP),where=[start];used[start]=1;
+    let seed=2371+attempt;
+    const rand=m=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed%m;};
+    // Make instructions near a predecessor so that straight line code needs few moves.
+    g.forEach((n,v)=>{for(const w of n.to)if(where[w]===undefined){
+      const opts=[];
+      near(where[v],k=>{if(!used[k])opts.push(k);});
+      let c=opts[rand(opts.length)];
+      if(c===undefined){c=rand(CAP);while(used[c])c=(c+1)%CAP;}
+      used[c]=1;where[w]=c;
+    }});
+    const rows={}, names=where.map(layoutID);
+    function row(op,to,owner,out){
+      return {op,to,line:owner.line,source:owner.text,statement:owner.id,...(out?{out}:{})};
+    }
+    g.forEach((n,v)=>{rows[names[v]]=row(n.op,[],n.owner,n.out);});
+    let ok=true, longest=0;
+    const prev=new Int16Array(CAP),q=new Int16Array(CAP);
+    for(const [v,j,w] of edges){
+      const a=where[v],b=where[w];let path=[];
+      if(a===b){
+        near(a,k=>{if(!used[k]){path=[k];return true;}});
+        if(!path.length){ok=false;break;}
+      }else{
+        prev.fill(-1);prev[a]=a;q[0]=a;
+        let l=0,r=1;
+        while(l<r&&prev[b]===-1){
+          const x=q[l++];
+          check(++work<8500000,'装备布局搜索达到计算限额，请用更短的程序。');
+          near(x,y=>{
+            if(y===b){prev[b]=x;return true;}
+            if(!used[y]&&prev[y]===-1){prev[y]=x;q[r++]=y;}
+            return false;
+          });
+        }
+        if(prev[b]===-1){ok=false;break;}
+        for(let x=prev[b];x!==a;x=prev[x])path.unshift(x);
+      }
+      longest=Math.max(longest,path.length+1);
+      let target=names[w];
+      for(let m=path.length-1;m>=0;m--){
+        const x=path[m],pc=layoutID(x);used[x]=1;
+        rows[pc]=row('T',[target],g[v].owner);
+        target=pc;
+      }
+      rows[names[v]].to[j]=target;
+    }
+    if(!ok)continue;
+    // Independent contraction of all inserted paths.
+    const seen=new Set(names);
+    for(const [v,j,w] of edges){
+      let x=names[v],t=rows[x].to[j];move(x,t);
+      while(rows[t].op==='T'){
+        check(!seen.has(t),'中间布局重复。');seen.add(t);
+        x=t;t=rows[t].to[0];move(x,t);
+      }
+      check(t===names[w],'装备路径终点错误。');
+    }
+    check(seen.size===Object.keys(rows).length,'检测到未使用的布局。');
+    return {rows,stats:{controls:g.length,edges:edges.length,layouts:seen.size,longest}};
+  }
+  throw Error('当前程序未能放进 7,776 种布局，请减少展开的指令。');
+}
+function compile(source){
+  source=source.replace(/\r\n?/g,'\n');
+  const ast=parse(source), ir=lower(ast), g=micro(ir), packed=ir.count>2;
+  const init=ast.seed;
+  let a=init[0]||0n,r=2n*(init[1]||0n);
+  if(packed){
+    check(init.every(x=>x<=4096n),'多寄存器初值指数上限为 4096。请减小初值或用两个寄存器。');
+    a=init.reduce((z,n,i)=>z*BigInt(primes[i])**n,1n);r=0n;
+  }
+  const link=route(g);
+  const program={format:'sgs-c/1',mode:packed?'prime':'direct',source,
+    names:ast.declared,registers:ir.count,primes:packed?primes.slice(0,ir.count):[],
+    seats,items,hands:[4,2,3,3,5,4],initial:{pc:'12345',a:String(a),rage:String(r)},
+    ...link,operations:desc,rule:shared,actions:rules};
+  return program;
+}
+function initial(p){return {pc:p.initial.pc,a:BigInt(p.initial.a),rage:BigInt(p.initial.rage),round:0};}
+function pick(row,s){return row.op==='ZA'?Number(s.a!==0n):row.op==='ZB'?Number(s.rage!==0n):0;}
+function step(p,s){
+  const row=p.rows[s.pc],op=row.op;
+  if(op==='H')return s;
+  let {a,rage}=s;
+  if(op==='A+')a++;if(op==='A-')a--;
+  if(op==='R+')rage++;if(op==='B-')rage-=2n;
+  check(a>=0n&&rage>=0n,'标记不足。');
+  if(op==='ZB'||op==='B-')check(rage%2n===0n,'不能在半步时读取暴怒。');
+  return {pc:row.to[pick(row,s)],a,rage,round:s.round+1};
+}
+function decode(p,s){
+  const row=p.rows[s.pc];
+  if(!['J','H'].includes(row.op))return null;
+  check(s.rage%2n===0n,'语句边界暴怒应为偶数。');
+  if(p.mode==='direct')return [s.a,s.rage/2n].slice(0,p.registers);
+  check(s.a>0n&&!s.rage,'指数编码边界不合法。');
+  let n=s.a;
+  const values=p.primes.map(x=>{let k=0n,b=BigInt(x);while(n%b===0n){n/=b;k++;}return k;});
+  check(n===1n,'发现未知质因子。');return values;
+}
+function result(p,s){
+  const row=p.rows[s.pc];
+  if(row.op!=='H'||!row.out)return null;
+  return row.out.n!==undefined?BigInt(row.out.n):decode(p,s)[row.out.v];
+}
+// Exact repetition of a path: if the drift in a counter is nonzero, all its
+// sampled values must stay strictly positive. Thus every zero test is unchanged.
+// This is optional. step() is always the single-round reference implementation.
+function run(p,from=initial(p),budget=1000000,opt={}){
+  check(Number.isSafeInteger(budget)&&budget>=0&&Number.isSafeInteger(from.round+budget),'轮数须是安全范围内的非负整数。');
+  let s=from,skipped=0,work=0;
+  const end=from.round+budget, seen=new Map(),path=[];
+  while(s.round<end&&p.rows[s.pc].op!=='H'){
+    if(work>=(opt.work||Infinity))break;
+    if(opt.fast!==false){
+      const j=seen.get(s.pc);
+      if(j!==undefined){
+        const base=path[j],da=s.a-base.a,dr=s.rage-base.rage,len=s.round-base.round;
+        let n=BigInt(end-s.round)/BigInt(len);
+        if(dr%2n)n=0n;
+        // Include the end of the translated segment in the bound.
+        for(let i=j;i<=path.length&&n>0n;i++){
+          const x=i===path.length?s:path[i];
+          if(da!==0n&&x.a===0n||dr!==0n&&x.rage===0n){n=0n;break;}
+          if(da<0n){const t=(x.a-1n)/(-da);if(t<n)n=t;}
+          if(dr<0n){const t=(x.rage-1n)/(-dr);if(t<n)n=t;}
+        }
+        if(n>0n){
+          const jump=Number(n)*len;
+          s={pc:s.pc,a:s.a+da*n,rage:s.rage+dr*n,round:s.round+jump};
+          skipped+=jump;seen.clear();path.length=0;
+          if(s.round>=end)break;
+        }
+      }
+      if(path.length>1536){seen.clear();path.length=0;}
+      seen.set(s.pc,path.length);path.push(s);
+    }
+    s=step(p,s);work++;
+    if(opt.statement&&['J','H'].includes(p.rows[s.pc].op))break;
+  }
+  return {state:s,halted:p.rows[s.pc].op==='H',skipped,work};
+}
+const quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+const csvLine=r=>r.map(quote).join(',')+'\r\n';
+function csv(p){
+  const out=[['装备布局','动作','固定或零时去向','装备移动','正数时去向','装备移动','源码行','源码','说明','读出']];
+  const order=new Set([p.initial.pc]);
+  for(const pc of order){
+    const row=p.rows[pc];row.to.forEach(t=>order.add(t));
+    const [a,b]=row.to,show=v=>v?move(pc,v).text:'';
+    const outval=row.out?.n??(row.out?p.names[row.out.v]||'R'+row.out.v:'');
+    out.push([pc,desc[row.op],a,show(a),b,show(b),row.line,row.source,rules[row.op],outval]);
+  }
+  return '\uFEFF'+out.map(csvLine).join('');
+}
+// Replay from the compiled input. Never advance or otherwise change the debugger.
+function trace(p,limit=10000,maxChars=4000000){
+  const lines=['\uFEFF'+csvLine(['轮次','源码行','源码','轮前布局','轮前忍','轮前暴怒','动作','本轮说明','装备移动','轮后布局','轮后忍','轮后暴怒','返回值'])];
+  let s=initial(p),size=0;
+  for(;;){
+    const r=p.rows[s.pc],halt=r.op==='H';
+    if(!halt&&(s.round>=limit||size>=maxChars))return {text:lines.join(''),rounds:s.round,halted:false};
+    const t=step(p,s);
+    const line=csvLine([halt?'停机':s.round+1,r.line,r.source,s.pc,s.a,s.rage,desc[r.op],
+      rules[r.op],halt?'':move(s.pc,t.pc).text,t.pc,t.a,t.rage,halt?result(p,t):'']);
+    lines.push(line);size+=line.length;
+    if(halt)return {text:lines.join(''),rounds:s.round,halted:true};
+    s=t;
+  }
+}
+return {compile,parse,lower,step,run,decode,initial,result,move,pick,csv,trace,desc,rules,items,seats,shared};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=SGSC;
+</script>
+<script>'use strict';
+(()=>{
+const S=SGSC,$=id=>document.getElementById(id),el=(tag,cl,content)=>{
+  const x=document.createElement(tag);if(cl)x.className=cl;if(content!==undefined)x.textContent=content;return x;
+};
+const examples=[{"name":"sum","title":"加法 · 4 + 3","source":"// 把 x 逐个转入 y\nlet x = 4;\nlet y = 3;\nwhile (x > 0) {\n    x--;\n    y++;\n}\nreturn y;\n"},{"name":"times","title":"乘法 · 6 × 3","source":"// 计算 6 × 3\nlet n = 6;\nlet result = 0;\nwhile (n) {\n    result += 3;\n    n--;\n}\nreturn result;\n"},{"name":"parity","title":"条件 · 奇偶判断","source":"// 余数为 0 表示偶数\nlet n = 9;\nwhile (n >= 2) {\n    n -= 2;\n}\nif (n == 0) {\n    return 0;\n} else {\n    return 1;\n}\n"},{"name":"packed","title":"三变量 · 保存副本","source":"// 保留 a 和 b，结果写入 c\nlet a = 2;\nlet b = 1;\nlet c = a + b;\nreturn c;\n"}];
+const fmt=x=>x.toLocaleString('en-US');
+let program=null,state=null,history=[],busy=false,dirty=true,lastLine=-1,lastErr=-1,epoch=0,anchors=new Map(),filename='program';
+const src=$('src');
+$('common').textContent=S.shared;
+for(let i=0;i<examples.length;i++){
+  const o=el('option','',examples[i].title);o.value=i;$('examples').append(o);
+}
+function sync(){
+  $('gutter').scrollTop=src.scrollTop;
+  $('syntax').scrollTop=src.scrollTop;$('syntax').scrollLeft=src.scrollLeft;
+}
+function mark(line=0,err=0,force=false){
+  if(!force&&lastLine===line&&lastErr===err)return;
+  lastLine=line;lastErr=err;
+  const gs=document.createDocumentFragment(),ss=document.createDocumentFragment();
+  const lines=src.value.split('\n');
+  for(let j=0;j<lines.length;j++){
+    const cl=err===j+1?'err':line===j+1?'selected':'';
+    gs.append(el('div',cl,j+1));
+    const row=el('div',cl);
+    for(const tok of lines[j].split(/(\/\/.*|#.*|\b(?:while|if|else|return|let|var|continue|break|halt)\b|\b\d+\b)/g)){
+      if(!tok)continue;
+      const cls=/^(\/\/|#)/.test(tok)?'comment':/^\d+$/.test(tok)?'literal':/^(while|if|else|return|let|var|continue|break|halt)$/.test(tok)?'keyword':'';
+      row.append(el('span',cls,tok));
+    }
+    ss.append(row);
+  }
+  $('gutter').replaceChildren(gs);$('syntax').replaceChildren(ss);
+  if(line||err){
+    const height=parseFloat(getComputedStyle(src).lineHeight);
+    const y=(Math.min(lines.length,line||err)-1)*height;
+    if(y<src.scrollTop||y+height+32>src.scrollTop+src.clientHeight)src.scrollTop=Math.max(0,y-src.clientHeight/3);
+  }
+  sync();
+}
+function status(text,cl=''){$('status').textContent=text;$('status').className='badge '+cl;}
+function halted(){return program&&program.rows[state.pc].op==='H';}
+function controls(){
+  for(const k of ['vm','tableBox'])$(k).classList.toggle('stale',dirty);
+  for(const k of ['back','step','stmt','reset','csv','json','trace','locate','search'])$(k).disabled=dirty||busy;
+  $('back').disabled=dirty||busy||!history.length;
+  for(const k of ['step','stmt'])$(k).disabled=dirty||busy||halted();
+  $('run').disabled=dirty||halted();
+  $('run').textContent=busy?'暂停':'运行到停机';
+  $('compile').disabled=busy;
+}
+function stop(){busy=false;epoch++;}
+function invalidate(){
+  stop();dirty=true;$('error').hidden=true;status('待编译','warn');$('hint').textContent='修改后请重新编译';
+  $('mode').textContent='';$('boundary').textContent='';$('vars').replaceChildren(el('span','muted','编译后显示初始标记与变量。'));
+  $('live').textContent='当前显示上一次成功编译的局面。';mark(0,0,true);controls();
+}
+function describeBranch(row,j,pc){
+  const to=row.to[j],td=el('td');if(!to){td.textContent='—';return td;}
+  td.append(el('span','mono',to),el('small','',S.move(pc,to).text));return td;
+}
+function table(){
+  if(!program)return;
+  const filter=$('search').value.trim().toLowerCase();
+  const frag=document.createDocumentFragment();anchors=new Map();
+  const order=new Set([program.initial.pc]);
+  for(const pc of order)program.rows[pc].to.forEach(t=>order.add(t));
+  for(const pc of order){
+    const row=program.rows[pc],label=S.desc[row.op];
+    if(filter&&!(/^l\d+$/.test(filter)?'l'+row.line===filter:(pc+' '+label+' '+row.source).toLowerCase().includes(filter)))continue;
+    const tr=el('tr');anchors.set(pc,tr);
+    const statement=el('td');statement.append(el('small','','L'+row.line),el('code','',row.source));
+    tr.append(el('td','mono',pc),statement,el('td','',label),describeBranch(row,0,pc),describeBranch(row,1,pc));frag.append(tr);
+  }
+  if(!anchors.size){const tr=el('tr'),td=el('td','muted','没有匹配的布局。');td.colSpan=5;tr.append(td);frag.append(tr);}
+  $('rows').replaceChildren(frag);$('scroll').scrollTop=0;
+  focusRow(false);
+}
+let lastRow=null;
+function focusRow(scroll){
+  if(lastRow){
+    lastRow.classList.remove('now');
+    for(const x of lastRow.children)x.classList.remove('chosen');
+  }
+  const tr=anchors.get(state.pc);lastRow=tr;
+  if(!tr)return;
+  tr.classList.add('now');
+  const row=program.rows[state.pc];
+  if(row.to.length>1)tr.children[3+S.pick(row,state)].classList.add('chosen');
+  if(scroll){
+    const area=$('scroll'),y=tr.getBoundingClientRect().top-area.getBoundingClientRect().top;
+    if(y<38||y+tr.offsetHeight>area.clientHeight)area.scrollTop+=y-60;
+  }
+}
+function board(to){
+  const pc=state.pc, frag=document.createDocumentFragment();
+  S.items.forEach((item,i)=>{
+    const a=pc[i],b=to?to[i]:a;
+    const tr=el('tr',a===b?'':'active');tr.append(el('td','',item));
+    for(let j=1;j<=6;j++){
+      const cls=a==j?(a===b?'on':'from'):b==j?'to':'';
+      const td=el('td'),dot=el('span','chip '+cls);
+      td.setAttribute('aria-label',S.seats[j-1]+({on:'持有',from:'移出',to:'移入'}[cls]||'空'));
+      td.append(dot);tr.append(td);
+    }
+    frag.append(tr);
+  });
+  $('board').replaceChildren(frag);
+}
+function draw(message=''){
+  const pc=state.pc,row=program.rows[pc],op=row.op,h=op==='H',j=S.pick(row,state),to=row.to[j];
+  $('pc').textContent=pc;$('a').textContent=state.a.toString();$('r').textContent=state.rage.toString();
+  $('ticks').textContent=fmt(state.round)+' 轮';
+  const out=S.result(program,state),values=S.decode(program,state);
+  $('boundary').textContent=values?(h?'最终值':'语句入口值'):'语句执行中 · 以实际标记为准';
+  $('vars').replaceChildren();
+  if(out!==null)$('vars').append(el('span','pill','return '+out));
+  if(values)program.names.forEach((name,i)=>{
+    const v=el('span','variable',name+' = ');v.append(el('strong','',String(values[i])));$('vars').append(v);
+  });
+  if(!values||!program.names.length&&out===null)$('vars').append(el('span','muted',values?'无声明变量':'下一语句入口会重新解码。'));
+  board(to);mark(row.line);focusRow(true);
+  $('act').className=h?'act done':'act';
+  $('op').textContent=h?(out===null?'已停机':'返回 '+out):'下一轮 · '+S.desc[op];
+  $('activeLine').textContent='L'+row.line+'  '+row.source;
+  $('detail').textContent=S.rules[op];
+  if(h)$('jump').textContent='终止布局 '+pc+'，共执行 '+fmt(state.round)+' 轮。';
+  else{
+    const m=S.move(pc,to);
+    $('jump').textContent=(row.to.length>1?(j?'正数分支 · ':'零分支 · '):'')+'张郃搬'+S.items[m.slot]+'，'+S.seats[m.from-1]+' → '+S.seats[m.to-1]+'，进入 '+to;
+  }
+  $('live').textContent=message;
+  status(h?'已停机':busy?'运行中':state.round?'已暂停':'已编译');controls();
+}
+function compile(){
+  stop();
+  try{
+    const p=S.compile(src.value);program=p;state=S.initial(p);dirty=false;history=[];
+    $('error').hidden=true;
+    $('mode').textContent=p.mode==='direct'?'直接编码':'素数指数编码';
+    const st=p.stats;
+    $('stats').replaceChildren();
+    for(const t of [st.controls+' 个控制节点',st.edges+' 条跳转',st.layouts+' / 7,776 个布局','最长 '+st.longest+' 次搬动'])$('stats').append(el('b','',t));
+    const map=p.names.map((x,i)=>x+' ↔ '+(p.mode==='direct'?['忍','暴怒 ÷ 2'][i]:p.primes[i]+' 的指数')).join('，');
+    $('entry').textContent='初始布局 '+state.pc+' · 忍 '+state.a+' · 暴怒 '+state.rage+(map?'　'+map:'');
+    $('hint').textContent='路径检查通过 · 每轮移动一件装备';
+    $('search').value='';$('traceInfo').textContent='';table();draw();
+  }catch(e){
+    invalidate();$('error').textContent=e.message;$('error').hidden=false;status('编译失败','bad');
+    if(e.line)mark(0,e.line,true);
+  }
+}
+function saveState(){history.push(state);if(history.length>100)history.shift();}
+function advance(statement){
+  if(busy){stop();draw('已暂停，可从当前局面继续。');return;}
+  if(dirty||halted())return;
+  const token=++epoch;saveState();busy=true;controls();status('运行中');
+  const budget=Math.min(1000000000000,Number.MAX_SAFE_INTEGER-state.round),first=state.round;
+  let skipped=0;
+  function chunk(){
+    if(epoch!==token)return;
+    try{
+      const res=S.run(program,state,budget-(state.round-first),{statement,work:10000});
+      state=res.state;skipped+=res.skipped;
+      const hit=state.round-first>=budget;
+      if(res.halted||hit||statement&&program.rows[state.pc].op==='J'){
+        stop();draw(hit&&!res.halted?'达到本次轮数上限，尚未停机。':skipped?'已合并等价循环，共跳过 '+fmt(skipped)+' 轮。':'');return;
+      }
+      draw('运行中，可以随时暂停。');setTimeout(chunk,12);
+    }catch(e){stop();draw(e.message);}
+  }
+  setTimeout(chunk,0);
+}
+function download(name,body,type){
+  const a=el('a');a.href=URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}));a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function load(value,name){stop();filename=name;src.value=value;src.scrollTop=0;src.scrollLeft=0;mark(0,0,true);compile();}
+function sample(){const e=examples[Number($('examples').value)];if(e)load(e.source,e.name);}
+$('examples').onchange=sample;
+src.oninput=invalidate;src.onscroll=sync;
+src.onkeydown=e=>{
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();compile();}
+  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();src.setRangeText('    ',src.selectionStart,src.selectionEnd,'end');invalidate();}
+};
+$('compile').onclick=compile;
+$('step').onclick=()=>{saveState();state=S.step(program,state);draw();};
+$('stmt').onclick=()=>advance(true);
+$('run').onclick=()=>advance(false);
+$('reset').onclick=()=>{stop();history=[];state=S.initial(program);draw();};
+$('back').onclick=()=>{if(history.length){state=history.pop();draw();}};
+$('help').onclick=()=>{$('manual').open=true;$('manual').scrollIntoView({block:'start',behavior:'smooth'});};
+$('locate').onclick=()=>{$('search').value='';table();focusRow(true);};
+$('search').oninput=table;
+$('save').onclick=()=>download(filename+'.sgs',src.value,'text/plain');
+$('csv').onclick=()=>download(filename+'.csv',S.csv(program),'text/csv');
+$('trace').onclick=()=>{
+  const r=S.trace(program);
+  download(filename+(r.halted?'.trace':'.first-'+r.rounds)+'.csv',r.text,'text/csv');
+  $('traceInfo').textContent=r.halted?'已生成全部 '+fmt(r.rounds)+' 轮记录及停机行。':'记录仅包含从开头算起的 '+fmt(r.rounds)+' 轮，达到导出上限。';
+};
+$('json').onclick=()=>download(filename+'.json',JSON.stringify(program,null,2),'application/json');
+$('import').onclick=()=>$('upload').click();
+$('upload').onchange=async()=>{
+  const f=$('upload').files[0];if(!f)return;
+  try{
+    if(f.size>90000)throw Error('源文件过大，请选择小于 90 KB 的文本文件。');
+    const v=await f.text();$('examples').selectedIndex=-1;
+    load(v,f.name.replace(/\.[^.]*$/,'')||'program');
+  }catch(e){$('error').textContent=e.message;$('error').hidden=false;}
+  $('upload').value='';
+};
+$('examples').value='0';sample();
+})();
+</script></body></html>

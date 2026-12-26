@@ -1,0 +1,4677 @@
+{
+  "format": "sgs-c/1",
+  "mode": "prime",
+  "source": "// 保留 a 和 b，结果写入 c\nlet a = 2;\nlet b = 1;\nlet c = a + b;\nreturn c;\n",
+  "names": [
+    "a",
+    "b",
+    "c"
+  ],
+  "registers": 4,
+  "primes": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "seats": [
+    "标张辽",
+    "神司马懿",
+    "标貂蝉",
+    "标华佗",
+    "神吕布",
+    "张郃"
+  ],
+  "items": [
+    "青釭剑",
+    "仁王盾",
+    "绝影",
+    "赤兔",
+    "木牛流马"
+  ],
+  "hands": [
+    4,
+    2,
+    3,
+    3,
+    5,
+    4
+  ],
+  "initial": {
+    "pc": "12345",
+    "a": "12",
+    "rage": "0"
+  },
+  "rows": {
+    "11113": {
+      "op": "A-",
+      "to": [
+        "51113"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "11122": {
+      "op": "R+",
+      "to": [
+        "11162"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "11162": {
+      "op": "R+",
+      "to": [
+        "21162"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "11232": {
+      "op": "A+",
+      "to": [
+        "21232"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "11321": {
+      "op": "A-",
+      "to": [
+        "51321"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "11351": {
+      "op": "ZA",
+      "to": [
+        "15351",
+        "11321"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "11361": {
+      "op": "T",
+      "to": [
+        "11351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12231": {
+      "op": "A-",
+      "to": [
+        "32231"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12232": {
+      "op": "A+",
+      "to": [
+        "11232"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12235": {
+      "op": "T",
+      "to": [
+        "12335"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12252": {
+      "op": "A+",
+      "to": [
+        "12232"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12331": {
+      "op": "ZA",
+      "to": [
+        "12351",
+        "12231"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12334": {
+      "op": "T",
+      "to": [
+        "12331"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12335": {
+      "op": "T",
+      "to": [
+        "12331"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12345": {
+      "op": "J",
+      "to": [
+        "42345"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12351": {
+      "op": "ZB",
+      "to": [
+        "11351",
+        "12551"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12354": {
+      "op": "ZA",
+      "to": [
+        "12654",
+        "16354"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12355": {
+      "op": "A-",
+      "to": [
+        "12354"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12361": {
+      "op": "T",
+      "to": [
+        "11361"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12454": {
+      "op": "T",
+      "to": [
+        "12654"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12531": {
+      "op": "A+",
+      "to": [
+        "22531"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12551": {
+      "op": "B-",
+      "to": [
+        "12531"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "12654": {
+      "op": "A+",
+      "to": [
+        "42654"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13113": {
+      "op": "ZA",
+      "to": [
+        "13133",
+        "11113"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13123": {
+      "op": "A-",
+      "to": [
+        "13113"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13124": {
+      "op": "R+",
+      "to": [
+        "53124"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13125": {
+      "op": "ZA",
+      "to": [
+        "13135",
+        "13123"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13133": {
+      "op": "A+",
+      "to": [
+        "13135"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13135": {
+      "op": "A+",
+      "to": [
+        "43135"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13155": {
+      "op": "A-",
+      "to": [
+        "13125"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13243": {
+      "op": "A+",
+      "to": [
+        "23243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13346": {
+      "op": "T",
+      "to": [
+        "13356"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13356": {
+      "op": "T",
+      "to": [
+        "23356"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "13643": {
+      "op": "T",
+      "to": [
+        "13243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "14213": {
+      "op": "A+",
+      "to": [
+        "44213"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "14243": {
+      "op": "A+",
+      "to": [
+        "14213"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "14341": {
+      "op": "T",
+      "to": [
+        "14346"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "14346": {
+      "op": "A+",
+      "to": [
+        "13346"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "14351": {
+      "op": "B-",
+      "to": [
+        "24351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "14361": {
+      "op": "T",
+      "to": [
+        "14341"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "15351": {
+      "op": "ZB",
+      "to": [
+        "45351",
+        "14351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "16126": {
+      "op": "A+",
+      "to": [
+        "66126"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "16154": {
+      "op": "ZA",
+      "to": [
+        "16454",
+        "36154"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "16251": {
+      "op": "T",
+      "to": [
+        "16451"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "16354": {
+      "op": "A-",
+      "to": [
+        "16154"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "16451": {
+      "op": "T",
+      "to": [
+        "16454"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "16454": {
+      "op": "A+",
+      "to": [
+        "12454"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "21121": {
+      "op": "ZA",
+      "to": [
+        "51121",
+        "21122"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "21122": {
+      "op": "A-",
+      "to": [
+        "11122"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "21131": {
+      "op": "T",
+      "to": [
+        "26131"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "21161": {
+      "op": "T",
+      "to": [
+        "21121"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "21162": {
+      "op": "T",
+      "to": [
+        "21161"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "21232": {
+      "op": "T",
+      "to": [
+        "23232"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "21316": {
+      "op": "A-",
+      "to": [
+        "24316"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "21361": {
+      "op": "A+",
+      "to": [
+        "24361"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "21366": {
+      "op": "ZA",
+      "to": [
+        "21361",
+        "21316"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "22211": {
+      "op": "A+",
+      "to": [
+        "22241"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "22241": {
+      "op": "A+",
+      "to": [
+        "62241"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "22253": {
+      "op": "A+",
+      "to": [
+        "52253"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "22331": {
+      "op": "T",
+      "to": [
+        "22351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "22351": {
+      "op": "T",
+      "to": [
+        "12351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "22511": {
+      "op": "A+",
+      "to": [
+        "22211"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "22521": {
+      "op": "A+",
+      "to": [
+        "22511"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "22522": {
+      "op": "A+",
+      "to": [
+        "22521"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "22531": {
+      "op": "A+",
+      "to": [
+        "22331"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "22552": {
+      "op": "A+",
+      "to": [
+        "32552"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "23223": {
+      "op": "H",
+      "to": [],
+      "line": 5,
+      "source": "return c;",
+      "statement": 4,
+      "out": {
+        "v": 2
+      }
+    },
+    "23232": {
+      "op": "T",
+      "to": [
+        "23242"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "23242": {
+      "op": "T",
+      "to": [
+        "23243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "23243": {
+      "op": "ZB",
+      "to": [
+        "23223",
+        "25243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "23343": {
+      "op": "ZA",
+      "to": [
+        "23353",
+        "23346"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "23346": {
+      "op": "A-",
+      "to": [
+        "24346"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "23353": {
+      "op": "A+",
+      "to": [
+        "63353"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "23356": {
+      "op": "T",
+      "to": [
+        "23353"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "24316": {
+      "op": "R+",
+      "to": [
+        "54316"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "24346": {
+      "op": "ZA",
+      "to": [
+        "14346",
+        "24366"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "24351": {
+      "op": "A+",
+      "to": [
+        "25351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "24361": {
+      "op": "T",
+      "to": [
+        "14361"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "24366": {
+      "op": "A-",
+      "to": [
+        "21366"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "24625": {
+      "op": "A+",
+      "to": [
+        "25625"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "25243": {
+      "op": "B-",
+      "to": [
+        "25253"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "25253": {
+      "op": "A+",
+      "to": [
+        "22253"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "25351": {
+      "op": "T",
+      "to": [
+        "15351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "25625": {
+      "op": "T",
+      "to": [
+        "45625"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "26121": {
+      "op": "ZB",
+      "to": [
+        "21121",
+        "26126"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "26126": {
+      "op": "B-",
+      "to": [
+        "16126"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "26131": {
+      "op": "T",
+      "to": [
+        "26121"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "26552": {
+      "op": "ZA",
+      "to": [
+        "22552",
+        "26554"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "26554": {
+      "op": "A-",
+      "to": [
+        "46554"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "26556": {
+      "op": "A-",
+      "to": [
+        "26552"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "31121": {
+      "op": "T",
+      "to": [
+        "35121"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "31353": {
+      "op": "A+",
+      "to": [
+        "51353"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "31531": {
+      "op": "A+",
+      "to": [
+        "31532"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "31532": {
+      "op": "A+",
+      "to": [
+        "31533"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "31533": {
+      "op": "A+",
+      "to": [
+        "33533"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32142": {
+      "op": "A+",
+      "to": [
+        "32442"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32151": {
+      "op": "A-",
+      "to": [
+        "32651"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32225": {
+      "op": "B-",
+      "to": [
+        "34225"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32231": {
+      "op": "ZA",
+      "to": [
+        "33231",
+        "32234"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32234": {
+      "op": "A-",
+      "to": [
+        "42234"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32265": {
+      "op": "ZB",
+      "to": [
+        "32365",
+        "32225"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32336": {
+      "op": "T",
+      "to": [
+        "32536"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32361": {
+      "op": "R+",
+      "to": [
+        "12361"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32365": {
+      "op": "T",
+      "to": [
+        "42365"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32442": {
+      "op": "A+",
+      "to": [
+        "35442"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32531": {
+      "op": "B-",
+      "to": [
+        "31531"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32536": {
+      "op": "ZB",
+      "to": [
+        "34536",
+        "32531"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32552": {
+      "op": "T",
+      "to": [
+        "32556"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32556": {
+      "op": "A+",
+      "to": [
+        "32536"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "32651": {
+      "op": "R+",
+      "to": [
+        "52651"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33124": {
+      "op": "R+",
+      "to": [
+        "13124"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33131": {
+      "op": "ZB",
+      "to": [
+        "53131",
+        "33132"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33132": {
+      "op": "B-",
+      "to": [
+        "33232"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33134": {
+      "op": "T",
+      "to": [
+        "33131"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33142": {
+      "op": "A+",
+      "to": [
+        "32142"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33143": {
+      "op": "B-",
+      "to": [
+        "33142"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33231": {
+      "op": "A+",
+      "to": [
+        "33131"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33232": {
+      "op": "A+",
+      "to": [
+        "33234"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33234": {
+      "op": "A+",
+      "to": [
+        "33134"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33243": {
+      "op": "ZA",
+      "to": [
+        "13243",
+        "33543"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33314": {
+      "op": "A+",
+      "to": [
+        "53314"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33333": {
+      "op": "A+",
+      "to": [
+        "63333"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33336": {
+      "op": "T",
+      "to": [
+        "32336"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33444": {
+      "op": "A+",
+      "to": [
+        "43444"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33452": {
+      "op": "A+",
+      "to": [
+        "33462"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33462": {
+      "op": "A+",
+      "to": [
+        "53462"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33514": {
+      "op": "ZA",
+      "to": [
+        "43514",
+        "33534"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33524": {
+      "op": "A-",
+      "to": [
+        "33124"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33533": {
+      "op": "A+",
+      "to": [
+        "33333"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33534": {
+      "op": "A-",
+      "to": [
+        "33544"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33543": {
+      "op": "A-",
+      "to": [
+        "63543"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33544": {
+      "op": "ZA",
+      "to": [
+        "33444",
+        "33524"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33554": {
+      "op": "T",
+      "to": [
+        "33654"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33652": {
+      "op": "B-",
+      "to": [
+        "34652"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33654": {
+      "op": "T",
+      "to": [
+        "33655"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "33655": {
+      "op": "ZB",
+      "to": [
+        "36655",
+        "33652"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34141": {
+      "op": "T",
+      "to": [
+        "34151"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34151": {
+      "op": "T",
+      "to": [
+        "34153"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34153": {
+      "op": "T",
+      "to": [
+        "36153"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34155": {
+      "op": "ZB",
+      "to": [
+        "34655",
+        "54155"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34225": {
+      "op": "A+",
+      "to": [
+        "34265"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34265": {
+      "op": "T",
+      "to": [
+        "32265"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34316": {
+      "op": "T",
+      "to": [
+        "36316"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34445": {
+      "op": "T",
+      "to": [
+        "34645"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34455": {
+      "op": "A-",
+      "to": [
+        "35455"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34536": {
+      "op": "T",
+      "to": [
+        "34636"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34552": {
+      "op": "A+",
+      "to": [
+        "34554"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34554": {
+      "op": "A+",
+      "to": [
+        "33554"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34636": {
+      "op": "T",
+      "to": [
+        "34656"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34645": {
+      "op": "T",
+      "to": [
+        "34655"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34652": {
+      "op": "A+",
+      "to": [
+        "34552"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34655": {
+      "op": "ZA",
+      "to": [
+        "33655",
+        "34455"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "34656": {
+      "op": "T",
+      "to": [
+        "34655"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35121": {
+      "op": "T",
+      "to": [
+        "35151"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35142": {
+      "op": "T",
+      "to": [
+        "35143"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35143": {
+      "op": "ZB",
+      "to": [
+        "36143",
+        "33143"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35146": {
+      "op": "A+",
+      "to": [
+        "65146"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35151": {
+      "op": "T",
+      "to": [
+        "35154"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35153": {
+      "op": "T",
+      "to": [
+        "35154"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35154": {
+      "op": "ZA",
+      "to": [
+        "45154",
+        "65154"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35314": {
+      "op": "ZA",
+      "to": [
+        "33314",
+        "35514"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35335": {
+      "op": "A+",
+      "to": [
+        "35336"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35336": {
+      "op": "A+",
+      "to": [
+        "35346"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35346": {
+      "op": "A+",
+      "to": [
+        "35146"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35353": {
+      "op": "T",
+      "to": [
+        "35153"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35442": {
+      "op": "T",
+      "to": [
+        "35142"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35445": {
+      "op": "R+",
+      "to": [
+        "34445"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35455": {
+      "op": "R+",
+      "to": [
+        "35445"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35514": {
+      "op": "A-",
+      "to": [
+        "33514"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35635": {
+      "op": "A+",
+      "to": [
+        "35335"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "35655": {
+      "op": "A+",
+      "to": [
+        "35635"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36116": {
+      "op": "T",
+      "to": [
+        "36146"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36123": {
+      "op": "B-",
+      "to": [
+        "56123"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36143": {
+      "op": "ZA",
+      "to": [
+        "36153",
+        "36243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36145": {
+      "op": "T",
+      "to": [
+        "36143"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36146": {
+      "op": "T",
+      "to": [
+        "36143"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36151": {
+      "op": "ZA",
+      "to": [
+        "36251",
+        "32151"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36152": {
+      "op": "T",
+      "to": [
+        "36155"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36153": {
+      "op": "ZB",
+      "to": [
+        "36155",
+        "36123"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36154": {
+      "op": "A-",
+      "to": [
+        "36151"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36155": {
+      "op": "ZA",
+      "to": [
+        "34155",
+        "36156"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36156": {
+      "op": "A-",
+      "to": [
+        "36556"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36243": {
+      "op": "A-",
+      "to": [
+        "33243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36251": {
+      "op": "A+",
+      "to": [
+        "16251"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36316": {
+      "op": "T",
+      "to": [
+        "36116"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36452": {
+      "op": "T",
+      "to": [
+        "36152"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36556": {
+      "op": "ZA",
+      "to": [
+        "32556",
+        "26556"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36645": {
+      "op": "T",
+      "to": [
+        "36145"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "36655": {
+      "op": "T",
+      "to": [
+        "36645"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "41113": {
+      "op": "T",
+      "to": [
+        "42113"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "41131": {
+      "op": "A+",
+      "to": [
+        "21131"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "41136": {
+      "op": "A+",
+      "to": [
+        "41131"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "41315": {
+      "op": "A+",
+      "to": [
+        "41365"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "41353": {
+      "op": "A+",
+      "to": [
+        "31353"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "41354": {
+      "op": "B-",
+      "to": [
+        "41353"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "41365": {
+      "op": "A+",
+      "to": [
+        "51365"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "41615": {
+      "op": "A+",
+      "to": [
+        "41315"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "41652": {
+      "op": "T",
+      "to": [
+        "42652"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "41665": {
+      "op": "A+",
+      "to": [
+        "41615"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42113": {
+      "op": "T",
+      "to": [
+        "42163"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42163": {
+      "op": "T",
+      "to": [
+        "42263"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42213": {
+      "op": "T",
+      "to": [
+        "42243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42234": {
+      "op": "R+",
+      "to": [
+        "42235"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42235": {
+      "op": "R+",
+      "to": [
+        "12235"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42243": {
+      "op": "T",
+      "to": [
+        "42245"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42245": {
+      "op": "ZB",
+      "to": [
+        "42265",
+        "46245"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42263": {
+      "op": "T",
+      "to": [
+        "42265"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42265": {
+      "op": "ZA",
+      "to": [
+        "32265",
+        "44265"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42315": {
+      "op": "A-",
+      "to": [
+        "42355"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42321": {
+      "op": "B-",
+      "to": [
+        "46321"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42331": {
+      "op": "ZB",
+      "to": [
+        "12331",
+        "42431"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42334": {
+      "op": "T",
+      "to": [
+        "12334"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42335": {
+      "op": "A+",
+      "to": [
+        "42331"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42336": {
+      "op": "T",
+      "to": [
+        "42331"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42341": {
+      "op": "T",
+      "to": [
+        "42345"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42345": {
+      "op": "ZA",
+      "to": [
+        "42245",
+        "42315"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42351": {
+      "op": "T",
+      "to": [
+        "42341"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42352": {
+      "op": "T",
+      "to": [
+        "42354"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42354": {
+      "op": "ZB",
+      "to": [
+        "42334",
+        "41354"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42355": {
+      "op": "ZA",
+      "to": [
+        "42335",
+        "12355"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42365": {
+      "op": "T",
+      "to": [
+        "42345"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42431": {
+      "op": "B-",
+      "to": [
+        "62431"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42436": {
+      "op": "T",
+      "to": [
+        "42336"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42552": {
+      "op": "T",
+      "to": [
+        "22552"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42625": {
+      "op": "B-",
+      "to": [
+        "44625"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42634": {
+      "op": "T",
+      "to": [
+        "42635"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42635": {
+      "op": "T",
+      "to": [
+        "42335"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42645": {
+      "op": "T",
+      "to": [
+        "42345"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42651": {
+      "op": "T",
+      "to": [
+        "42351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42652": {
+      "op": "T",
+      "to": [
+        "42352"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42654": {
+      "op": "T",
+      "to": [
+        "42634"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "42665": {
+      "op": "T",
+      "to": [
+        "42645"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "43135": {
+      "op": "T",
+      "to": [
+        "45135"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "43155": {
+      "op": "ZA",
+      "to": [
+        "45155",
+        "13155"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "43255": {
+      "op": "A-",
+      "to": [
+        "43155"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "43314": {
+      "op": "T",
+      "to": [
+        "33314"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "43436": {
+      "op": "T",
+      "to": [
+        "42436"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "43444": {
+      "op": "T",
+      "to": [
+        "43544"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "43514": {
+      "op": "A+",
+      "to": [
+        "43314"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "43544": {
+      "op": "T",
+      "to": [
+        "43514"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44121": {
+      "op": "T",
+      "to": [
+        "46121"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44123": {
+      "op": "R+",
+      "to": [
+        "44121"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44141": {
+      "op": "A+",
+      "to": [
+        "34141"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44155": {
+      "op": "A+",
+      "to": [
+        "34155"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44213": {
+      "op": "T",
+      "to": [
+        "42213"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44224": {
+      "op": "A-",
+      "to": [
+        "54224"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44255": {
+      "op": "ZA",
+      "to": [
+        "44655",
+        "43255"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44265": {
+      "op": "A-",
+      "to": [
+        "44255"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44365": {
+      "op": "T",
+      "to": [
+        "44665"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44625": {
+      "op": "A+",
+      "to": [
+        "54625"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44655": {
+      "op": "A+",
+      "to": [
+        "44665"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "44665": {
+      "op": "ZB",
+      "to": [
+        "42665",
+        "46665"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45121": {
+      "op": "ZB",
+      "to": [
+        "46121",
+        "45141"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45122": {
+      "op": "T",
+      "to": [
+        "45121"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45124": {
+      "op": "ZA",
+      "to": [
+        "45121",
+        "45424"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45126": {
+      "op": "A+",
+      "to": [
+        "45136"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45135": {
+      "op": "T",
+      "to": [
+        "45155"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45136": {
+      "op": "A+",
+      "to": [
+        "41136"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45141": {
+      "op": "B-",
+      "to": [
+        "45142"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45142": {
+      "op": "A+",
+      "to": [
+        "45122"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45145": {
+      "op": "T",
+      "to": [
+        "45345"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45146": {
+      "op": "T",
+      "to": [
+        "45145"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45151": {
+      "op": "B-",
+      "to": [
+        "45451"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45154": {
+      "op": "ZB",
+      "to": [
+        "45124",
+        "45151"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45155": {
+      "op": "A+",
+      "to": [
+        "46155"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45224": {
+      "op": "ZA",
+      "to": [
+        "45225",
+        "44224"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45225": {
+      "op": "A+",
+      "to": [
+        "45625"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45334": {
+      "op": "T",
+      "to": [
+        "45354"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45341": {
+      "op": "A-",
+      "to": [
+        "45342"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45342": {
+      "op": "R+",
+      "to": [
+        "45346"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45345": {
+      "op": "T",
+      "to": [
+        "45355"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45346": {
+      "op": "R+",
+      "to": [
+        "45356"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45351": {
+      "op": "ZA",
+      "to": [
+        "45355",
+        "45341"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45354": {
+      "op": "ZA",
+      "to": [
+        "42354",
+        "65354"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45355": {
+      "op": "ZB",
+      "to": [
+        "45354",
+        "45655"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45356": {
+      "op": "T",
+      "to": [
+        "45351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45424": {
+      "op": "A-",
+      "to": [
+        "45224"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45451": {
+      "op": "A+",
+      "to": [
+        "46451"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45534": {
+      "op": "T",
+      "to": [
+        "45334"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45624": {
+      "op": "T",
+      "to": [
+        "45124"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45625": {
+      "op": "ZB",
+      "to": [
+        "46625",
+        "42625"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45651": {
+      "op": "T",
+      "to": [
+        "45654"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45654": {
+      "op": "T",
+      "to": [
+        "45154"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "45655": {
+      "op": "B-",
+      "to": [
+        "35655"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46121": {
+      "op": "ZA",
+      "to": [
+        "26121",
+        "46125"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46123": {
+      "op": "R+",
+      "to": [
+        "44123"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46125": {
+      "op": "A-",
+      "to": [
+        "46123"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46152": {
+      "op": "T",
+      "to": [
+        "46552"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46155": {
+      "op": "T",
+      "to": [
+        "46655"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46224": {
+      "op": "T",
+      "to": [
+        "46225"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46225": {
+      "op": "T",
+      "to": [
+        "45225"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46243": {
+      "op": "A+",
+      "to": [
+        "66243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46245": {
+      "op": "B-",
+      "to": [
+        "46243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46321": {
+      "op": "A+",
+      "to": [
+        "46322"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46322": {
+      "op": "A+",
+      "to": [
+        "56322"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46451": {
+      "op": "A+",
+      "to": [
+        "46651"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46452": {
+      "op": "R+",
+      "to": [
+        "36452"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46455": {
+      "op": "A-",
+      "to": [
+        "46456"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46456": {
+      "op": "R+",
+      "to": [
+        "46452"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46552": {
+      "op": "A+",
+      "to": [
+        "42552"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46554": {
+      "op": "ZA",
+      "to": [
+        "46552",
+        "56554"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46621": {
+      "op": "T",
+      "to": [
+        "46121"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46625": {
+      "op": "T",
+      "to": [
+        "46621"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46651": {
+      "op": "A+",
+      "to": [
+        "45651"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46655": {
+      "op": "T",
+      "to": [
+        "44655"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "46665": {
+      "op": "B-",
+      "to": [
+        "41665"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51113": {
+      "op": "R+",
+      "to": [
+        "61113"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51121": {
+      "op": "ZB",
+      "to": [
+        "31121",
+        "51421"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51125": {
+      "op": "T",
+      "to": [
+        "51121"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51321": {
+      "op": "ZA",
+      "to": [
+        "55321",
+        "51361"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51353": {
+      "op": "A+",
+      "to": [
+        "51653"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51361": {
+      "op": "A-",
+      "to": [
+        "52361"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51365": {
+      "op": "A+",
+      "to": [
+        "54365"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51421": {
+      "op": "B-",
+      "to": [
+        "51521"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51521": {
+      "op": "A+",
+      "to": [
+        "53521"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51525": {
+      "op": "T",
+      "to": [
+        "51125"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51652": {
+      "op": "A+",
+      "to": [
+        "41652"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "51653": {
+      "op": "A+",
+      "to": [
+        "51652"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "52252": {
+      "op": "A+",
+      "to": [
+        "12252"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "52253": {
+      "op": "A+",
+      "to": [
+        "52252"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "52321": {
+      "op": "ZB",
+      "to": [
+        "52351",
+        "42321"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "52322": {
+      "op": "T",
+      "to": [
+        "52321"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "52351": {
+      "op": "T",
+      "to": [
+        "55351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "52361": {
+      "op": "R+",
+      "to": [
+        "32361"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "52651": {
+      "op": "R+",
+      "to": [
+        "42651"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53121": {
+      "op": "T",
+      "to": [
+        "53131"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53124": {
+      "op": "T",
+      "to": [
+        "53121"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53131": {
+      "op": "ZA",
+      "to": [
+        "63131",
+        "53134"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53134": {
+      "op": "A-",
+      "to": [
+        "55134"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53135": {
+      "op": "T",
+      "to": [
+        "53131"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53165": {
+      "op": "T",
+      "to": [
+        "53135"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53265": {
+      "op": "T",
+      "to": [
+        "53165"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53314": {
+      "op": "T",
+      "to": [
+        "56314"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53361": {
+      "op": "B-",
+      "to": [
+        "53561"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53452": {
+      "op": "A+",
+      "to": [
+        "33452"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53462": {
+      "op": "T",
+      "to": [
+        "55462"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53521": {
+      "op": "A+",
+      "to": [
+        "53526"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53525": {
+      "op": "A+",
+      "to": [
+        "56525"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53526": {
+      "op": "A+",
+      "to": [
+        "53525"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53552": {
+      "op": "A+",
+      "to": [
+        "53452"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "53561": {
+      "op": "A+",
+      "to": [
+        "63561"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "54155": {
+      "op": "B-",
+      "to": [
+        "44155"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "54224": {
+      "op": "ZA",
+      "to": [
+        "56224",
+        "54254"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "54254": {
+      "op": "A-",
+      "to": [
+        "55254"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "54316": {
+      "op": "R+",
+      "to": [
+        "34316"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "54365": {
+      "op": "T",
+      "to": [
+        "44365"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "54625": {
+      "op": "A+",
+      "to": [
+        "24625"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55134": {
+      "op": "ZA",
+      "to": [
+        "55164",
+        "55136"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55136": {
+      "op": "A-",
+      "to": [
+        "55166"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55152": {
+      "op": "A+",
+      "to": [
+        "55252"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55153": {
+      "op": "B-",
+      "to": [
+        "55152"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55154": {
+      "op": "ZB",
+      "to": [
+        "35154",
+        "55153"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55164": {
+      "op": "A+",
+      "to": [
+        "55154"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55166": {
+      "op": "ZA",
+      "to": [
+        "55466",
+        "55366"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55252": {
+      "op": "A+",
+      "to": [
+        "55552"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55254": {
+      "op": "R+",
+      "to": [
+        "55654"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55313": {
+      "op": "R+",
+      "to": [
+        "55353"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55314": {
+      "op": "A-",
+      "to": [
+        "35314"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55316": {
+      "op": "ZA",
+      "to": [
+        "56316",
+        "55314"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55321": {
+      "op": "A+",
+      "to": [
+        "52321"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55351": {
+      "op": "T",
+      "to": [
+        "45351"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55353": {
+      "op": "R+",
+      "to": [
+        "35353"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55366": {
+      "op": "A-",
+      "to": [
+        "55316"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55416": {
+      "op": "T",
+      "to": [
+        "55466"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55452": {
+      "op": "T",
+      "to": [
+        "55454"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55454": {
+      "op": "T",
+      "to": [
+        "55154"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55462": {
+      "op": "T",
+      "to": [
+        "55452"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55464": {
+      "op": "T",
+      "to": [
+        "55164"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55466": {
+      "op": "A+",
+      "to": [
+        "55464"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55552": {
+      "op": "A+",
+      "to": [
+        "53552"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55613": {
+      "op": "A-",
+      "to": [
+        "55313"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55624": {
+      "op": "T",
+      "to": [
+        "45624"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55633": {
+      "op": "A+",
+      "to": [
+        "65633"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55653": {
+      "op": "ZA",
+      "to": [
+        "55633",
+        "55613"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "55654": {
+      "op": "R+",
+      "to": [
+        "55624"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56123": {
+      "op": "A+",
+      "to": [
+        "56126"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56126": {
+      "op": "A+",
+      "to": [
+        "56146"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56141": {
+      "op": "A+",
+      "to": [
+        "66141"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56146": {
+      "op": "A+",
+      "to": [
+        "56141"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56152": {
+      "op": "A+",
+      "to": [
+        "46152"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56155": {
+      "op": "T",
+      "to": [
+        "56152"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56165": {
+      "op": "T",
+      "to": [
+        "56155"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56224": {
+      "op": "A+",
+      "to": [
+        "46224"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56314": {
+      "op": "T",
+      "to": [
+        "56316"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56316": {
+      "op": "A+",
+      "to": [
+        "56416"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56322": {
+      "op": "T",
+      "to": [
+        "52322"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56416": {
+      "op": "T",
+      "to": [
+        "55416"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56525": {
+      "op": "A+",
+      "to": [
+        "51525"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56551": {
+      "op": "A-",
+      "to": [
+        "56555"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56552": {
+      "op": "ZA",
+      "to": [
+        "56152",
+        "56551"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56554": {
+      "op": "A-",
+      "to": [
+        "56552"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56555": {
+      "op": "ZA",
+      "to": [
+        "56565",
+        "66555"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56565": {
+      "op": "A+",
+      "to": [
+        "56165"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56655": {
+      "op": "T",
+      "to": [
+        "56665"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "56665": {
+      "op": "T",
+      "to": [
+        "56565"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "61113": {
+      "op": "R+",
+      "to": [
+        "41113"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "61263": {
+      "op": "ZA",
+      "to": [
+        "64263",
+        "66263"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "61323": {
+      "op": "R+",
+      "to": [
+        "62323"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "61325": {
+      "op": "R+",
+      "to": [
+        "61323"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "61365": {
+      "op": "A-",
+      "to": [
+        "61325"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "61663": {
+      "op": "A-",
+      "to": [
+        "61263"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62112": {
+      "op": "B-",
+      "to": [
+        "62512"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62241": {
+      "op": "T",
+      "to": [
+        "65241"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62263": {
+      "op": "T",
+      "to": [
+        "62663"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62323": {
+      "op": "T",
+      "to": [
+        "62363"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62363": {
+      "op": "T",
+      "to": [
+        "62365"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62365": {
+      "op": "T",
+      "to": [
+        "63365"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62411": {
+      "op": "A+",
+      "to": [
+        "65411"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62413": {
+      "op": "T",
+      "to": [
+        "62411"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62431": {
+      "op": "A+",
+      "to": [
+        "62433"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62433": {
+      "op": "A+",
+      "to": [
+        "62436"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62436": {
+      "op": "A+",
+      "to": [
+        "66436"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62512": {
+      "op": "A+",
+      "to": [
+        "62522"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62513": {
+      "op": "T",
+      "to": [
+        "62413"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62522": {
+      "op": "A+",
+      "to": [
+        "22522"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62563": {
+      "op": "T",
+      "to": [
+        "64563"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "62663": {
+      "op": "A+",
+      "to": [
+        "62563"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63111": {
+      "op": "A-",
+      "to": [
+        "65111"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63112": {
+      "op": "T",
+      "to": [
+        "63312"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63123": {
+      "op": "T",
+      "to": [
+        "63163"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63131": {
+      "op": "ZB",
+      "to": [
+        "63161",
+        "63136"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63135": {
+      "op": "A+",
+      "to": [
+        "63635"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63136": {
+      "op": "B-",
+      "to": [
+        "63135"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63151": {
+      "op": "T",
+      "to": [
+        "63131"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63155": {
+      "op": "T",
+      "to": [
+        "63151"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63161": {
+      "op": "ZA",
+      "to": [
+        "63361",
+        "63111"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63163": {
+      "op": "T",
+      "to": [
+        "63161"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63233": {
+      "op": "T",
+      "to": [
+        "63235"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63235": {
+      "op": "T",
+      "to": [
+        "63265"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63263": {
+      "op": "A-",
+      "to": [
+        "63363"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63265": {
+      "op": "ZB",
+      "to": [
+        "53265",
+        "63465"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63312": {
+      "op": "T",
+      "to": [
+        "63362"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63323": {
+      "op": "R+",
+      "to": [
+        "63123"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63333": {
+      "op": "A+",
+      "to": [
+        "63336"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63336": {
+      "op": "A+",
+      "to": [
+        "33336"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63343": {
+      "op": "A-",
+      "to": [
+        "23343"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63353": {
+      "op": "T",
+      "to": [
+        "64353"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63355": {
+      "op": "A+",
+      "to": [
+        "63155"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63361": {
+      "op": "ZB",
+      "to": [
+        "63365",
+        "53361"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63362": {
+      "op": "T",
+      "to": [
+        "63365"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63363": {
+      "op": "R+",
+      "to": [
+        "63323"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63365": {
+      "op": "ZA",
+      "to": [
+        "63265",
+        "61365"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63433": {
+      "op": "A+",
+      "to": [
+        "63233"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63436": {
+      "op": "A+",
+      "to": [
+        "43436"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63463": {
+      "op": "A+",
+      "to": [
+        "63433"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63465": {
+      "op": "B-",
+      "to": [
+        "63463"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63515": {
+      "op": "A+",
+      "to": [
+        "63565"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63543": {
+      "op": "ZA",
+      "to": [
+        "63643",
+        "64543"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63555": {
+      "op": "A+",
+      "to": [
+        "63355"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63561": {
+      "op": "T",
+      "to": [
+        "63361"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63565": {
+      "op": "A+",
+      "to": [
+        "63555"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63615": {
+      "op": "A+",
+      "to": [
+        "63515"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63635": {
+      "op": "A+",
+      "to": [
+        "63615"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63643": {
+      "op": "A+",
+      "to": [
+        "13643"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "63663": {
+      "op": "T",
+      "to": [
+        "63643"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64111": {
+      "op": "A-",
+      "to": [
+        "64411"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64141": {
+      "op": "A+",
+      "to": [
+        "44141"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64213": {
+      "op": "T",
+      "to": [
+        "64263"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64243": {
+      "op": "A+",
+      "to": [
+        "14243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64263": {
+      "op": "A+",
+      "to": [
+        "62263"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64343": {
+      "op": "ZA",
+      "to": [
+        "64363",
+        "63343"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64353": {
+      "op": "T",
+      "to": [
+        "64363"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64363": {
+      "op": "A+",
+      "to": [
+        "65363"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64411": {
+      "op": "ZA",
+      "to": [
+        "62411",
+        "64413"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64413": {
+      "op": "A-",
+      "to": [
+        "64613"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64513": {
+      "op": "A+",
+      "to": [
+        "62513"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64543": {
+      "op": "A-",
+      "to": [
+        "64343"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64563": {
+      "op": "T",
+      "to": [
+        "64513"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64613": {
+      "op": "ZA",
+      "to": [
+        "64513",
+        "64653"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64653": {
+      "op": "A-",
+      "to": [
+        "64663"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "64663": {
+      "op": "ZA",
+      "to": [
+        "62663",
+        "61663"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65111": {
+      "op": "ZA",
+      "to": [
+        "65116",
+        "64111"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65112": {
+      "op": "ZB",
+      "to": [
+        "63112",
+        "62112"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65116": {
+      "op": "A+",
+      "to": [
+        "65112"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65126": {
+      "op": "A+",
+      "to": [
+        "45126"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65133": {
+      "op": "T",
+      "to": [
+        "65143"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65141": {
+      "op": "T",
+      "to": [
+        "65142"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65142": {
+      "op": "T",
+      "to": [
+        "65112"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65143": {
+      "op": "A+",
+      "to": [
+        "35143"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65146": {
+      "op": "A+",
+      "to": [
+        "45146"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65153": {
+      "op": "ZA",
+      "to": [
+        "65143",
+        "65653"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65154": {
+      "op": "A-",
+      "to": [
+        "65153"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65213": {
+      "op": "A+",
+      "to": [
+        "64213"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65241": {
+      "op": "T",
+      "to": [
+        "65141"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65263": {
+      "op": "ZA",
+      "to": [
+        "65213",
+        "63263"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65354": {
+      "op": "A-",
+      "to": [
+        "65554"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65363": {
+      "op": "T",
+      "to": [
+        "65663"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65411": {
+      "op": "T",
+      "to": [
+        "65416"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65416": {
+      "op": "T",
+      "to": [
+        "65116"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65534": {
+      "op": "R+",
+      "to": [
+        "45534"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65554": {
+      "op": "R+",
+      "to": [
+        "65534"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65633": {
+      "op": "T",
+      "to": [
+        "65133"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65653": {
+      "op": "A-",
+      "to": [
+        "55653"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "65663": {
+      "op": "T",
+      "to": [
+        "63663"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "66126": {
+      "op": "A+",
+      "to": [
+        "65126"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "66141": {
+      "op": "A+",
+      "to": [
+        "64141"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "66243": {
+      "op": "A+",
+      "to": [
+        "64243"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "66263": {
+      "op": "A-",
+      "to": [
+        "65263"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "66436": {
+      "op": "A+",
+      "to": [
+        "63436"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "66455": {
+      "op": "ZA",
+      "to": [
+        "66655",
+        "46455"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "66555": {
+      "op": "A-",
+      "to": [
+        "66455"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    },
+    "66655": {
+      "op": "A+",
+      "to": [
+        "56655"
+      ],
+      "line": 4,
+      "source": "let c = a + b;",
+      "statement": 3
+    }
+  },
+  "stats": {
+    "controls": 338,
+    "edges": 417,
+    "layouts": 502,
+    "longest": 5
+  },
+  "operations": {
+    "N": "合流",
+    "J": "语句入口",
+    "T": "移动装备",
+    "H": "停机",
+    "ZA": "测试忍",
+    "ZB": "测试暴怒",
+    "A+": "忍 +1",
+    "A-": "忍 −1",
+    "R+": "暴怒 +1",
+    "B-": "暴怒 −2"
+  },
+  "rule": "六人按座次行动，初始满血，神司马懿已觉醒。每轮开始手牌为 4、2、3、3、5、4。除忍加一外，张辽均突袭取神司马懿一张。其余行动按表，所有人放弃无关行动，只弃手牌。张郃末位发动两次巧变，先跳过摸牌，取张辽和神司马懿各一张，再跳过出牌，移动指定装备。停机时停止执行。",
+  "actions": {
+    "N": "保持标记，合并跳转路径。",
+    "A+": "张辽正常摸牌。神司马懿摸到四张，弃一张得一忍。",
+    "A-": "神司马懿用极略取得完杀，消耗一忍。",
+    "R+": "貂蝉离间，张辽对神吕布决斗。吕布不出杀，受伤得一暴怒，华佗青囊补回。",
+    "B-": "神吕布对张辽发动一次无前，消耗两枚暴怒。",
+    "J": "保持标记，进入本条语句的执行步骤。",
+    "T": "保持标记，沿装备路径前进一格。",
+    "ZA": "张郃查看忍标记是否为零。测试不消耗标记。",
+    "ZB": "张郃查看暴怒标记是否为零。测试不消耗标记。",
+    "H": "保持布局并读出结果。停机行不再消耗轮数。"
+  }
+}

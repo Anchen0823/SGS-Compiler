@@ -1,0 +1,10 @@
+// 余数为 0 表示偶数
+let n = 9;
+while (n >= 2) {
+    n -= 2;
+}
+if (n == 0) {
+    return 0;
+} else {
+    return 1;
+}

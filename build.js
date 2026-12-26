@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const read=x=>fs.readFileSync(path.join(__dirname,x),'utf8');
+const demos=[['sum','加法 · 4 + 3'],['times','乘法 · 6 × 3'],['parity','条件 · 奇偶判断'],['packed','三变量 · 保存副本']];
+const examples=demos.map(([name,title])=>({name,title,source:read('examples/'+name+'.sgs')}));
+const app=read('app.js').replace('/*EXAMPLES*/[]',()=>JSON.stringify(examples).replace(/</g,'\\u003c'));
+const html=read('screen.html').replace('/*COMPILER*/',()=>read('compiler.js')).replace('/*APP*/',()=>app);
+const target=process.argv[2]||path.join(__dirname,'docs','index.html');
+fs.mkdirSync(path.dirname(target),{recursive:true});
+fs.writeFileSync(target,html);
