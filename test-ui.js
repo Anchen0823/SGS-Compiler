@@ -40,6 +40,33 @@ async function main(){
  assert.equal($('board').children.length,5);
  assert.equal($('rows').children.length,12);
  assert.equal($('rack').children.length,4);assert.equal($('sgPC').textContent,'12345');
+ const focus=()=>$('focusArea').textContent;
+ const lesson=(label)=>{
+   const btn=$('focusArea').children[0].children.at(-1);
+   assert.equal(btn.textContent,label);btn.click();flush();
+ };
+ assert.match(focus(),/4 枚忍.*6 ÷ 2 = 3/);
+ tap('sgHelp');assert.match($('popContent').textContent,/极略.*狂暴.*11 轮/);tap('closePop');
+ for(let i=1;i<=4;i++){
+   lesson(i===1?'演示加 1':'再加 1');
+   assert.equal($('sgA').textContent,String(4-i));
+   assert.equal($('sgB').textContent,String(6+i*2));
+   assert.equal($('sgPC').textContent,'12345');
+   assert.match($('wash').textContent,new RegExp('已过 '+11*i+' 轮'));
+   assert.ok(focus().includes((2+i)+' + 1 = '+(3+i)));
+   if(i===1){
+    tap('byCard');assert.match(focus(),/突袭/);tap('sgBack');assert.match(focus(),/再加 1/);
+   }
+ }
+ lesson('读出结果');
+ const recap=focus();
+ assert.match(recap,/返回 7.*3 → 4 → 5 → 6 → 7.*return y.*14 ÷ 2 = 7/);
+ assert.match($('sgNote').textContent,/46 轮/);
+ assert.equal($('sgPC').textContent,'42245');
+ tap('sgBack');assert.match(focus(),/读出结果/);tap('sgReset');
+ for(let i=0;i<8;i++)tap('byRound');
+ assert.match($('sgVars').textContent,/暴怒 7，再得 1 枚/);
+ tap('sgReset');
  tap('byCard');assert.equal($('rack').children.length,5);assert.match($('focusArea').textContent,/突袭/);
  const hand=$('rack').textContent;tap('sgBack');assert.equal($('rack').children.length,4);
  tap('byCard');assert.equal($('rack').textContent,hand);
@@ -51,7 +78,13 @@ async function main(){
  tap('waste');tap('closePop');tap('sgReset');tap('byEvent');
  tap('gotoLab');assert($('arena').hidden);tap('toGame');assert(!$('arena').hidden);
  tap('sgReset');$('auto').click();$('auto').click();flush();assert.equal($('auto').textContent,'▶ 自动');
- tap('sgFast');assert.match($('focusArea').textContent,/返回 7/);
+ tap('sgFast');assert.equal(focus(),recap);
+ for(const [i,explanation] of [/6 ÷ 2 = 3/,/36 ÷ 2 = 18/,/1 表示奇数/,/5 的指数就是 c/].entries()){
+   if(!i)continue;
+   $('demos').value=String(i);$('demos').onchange();
+   assert.doesNotMatch(focus(),/演示加 1/);tap('sgFast');assert.match(focus(),explanation);
+ }
+ $('demos').value='0';$('demos').onchange();tap('sgFast');
  tap('sgBack');tap('sgReset');tap('gotoLab');
  tap('step');assert.equal($('pc').textContent,'42345');
  tap('back');assert.equal($('pc').textContent,'12345');
@@ -78,6 +111,7 @@ async function main(){
  $('run').click();assert.equal($('run').textContent,'暂停');tap('run');assert.equal($('ticks').textContent,'0 轮');
  tap('run');assert.equal($('op').textContent,'返回 0');
  src('let 数 = 2;\n数 += 10;\nreturn 数;');tap('run');assert.equal($('op').textContent,'返回 12');
+ tap('toGame');assert.match(focus(),/return 数 读出忍的数量，得到 12/);assert.doesNotMatch(focus(),/return y/);tap('gotoLab');
  src('let x=1; while(x){}');tap('run');assert.match($('live').textContent,/上限/);
  console.log('Offline UI logic: examples, editor, errors, navigation, filters, pause, limits, downloads passed');
 }
