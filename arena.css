@@ -178,3 +178,41 @@
  #arena .chair{width:min(15cqw,33cqh)}
  #arena .rack .paper,#arena .rack .packed{width:62cqh;margin:0 2px!important}#arena .dock .c0{width:min(90cqh,17cqw)}
 }
+/* The oversized general can extend upward, never down over playback controls. */
+#arena .dock{grid-template-rows:minmax(0,1fr);min-height:0}
+#arena .dock .c0{align-self:end;margin-bottom:4px}
+#arena .rack,#arena .slots{min-height:0;max-height:100%}
+#arena .transport{z-index:5;position:relative}
+#arena .spot{min-width:0;max-width:100%}
+#arena .eventTitle{max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:3px 6px}
+#arena .eventText{overflow-wrap:anywhere}
+#arena .rack .packed:not(:first-child){margin-left:min(4px,calc((98cqw - var(--count)*min(57cqh,25cqw))/(var(--count) - 1)))}
+#arena .center .paper{flex-shrink:0}
+#arena .handcount{min-width:20%;justify-content:center}
+#arena .eqpic{box-shadow:0 0 0 1px #c6a980aa}
+#arena .center .nextAction{padding:1px 8px;background:#0b172c6b;border-radius:3px}
+#arena .record:last-child{color:#fff6cf}
+#arena .noticeFloat{position:absolute;z-index:6;top:33%;left:50%;font:bold clamp(18px,22cqw,42px) var(--kai);color:#fff0a4;text-shadow:0 2px 5px #450b00,0 0 6px #8d1b00;pointer-events:none;animation:floatUp .88s ease-out both;white-space:nowrap}
+#arena .noticeFloat.heal{color:#a8ff8f;text-shadow:0 1px 3px #063c1d}
+@keyframes floatUp{from{opacity:0;transform:translate(-50%,8px) scale(.72)}20%,65%{opacity:1}to{opacity:0;transform:translate(-50%,-28px)}}
+@media(max-width:710px){
+ #arena .rack .packed:not(:first-child){margin-left:calc((98cqw - var(--count)*min(59cqh,30cqw))/(var(--count) - 1))}
+}
+@media(max-width:580px) and (orientation:portrait){
+ #arena .center,#arena .center.hasCard{inset:41% 25.5% 11%;gap:3px}
+ #arena .center .paper{width:min(14cqw,12cqh)}
+ #arena .eventTitle{font-size:18px;letter-spacing:1px}
+ #arena .eventText{padding:2px 1px}
+ #arena .nextAction{font-size:10.5px}
+ #arena .dock .c0{max-width:74cqh;align-self:center;margin-bottom:0}
+ #arena .stage{min-height:551px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #arena .slots{height:91%}
+ #arena .dock .c0{width:min(84cqh,17cqw)}
+ #arena .stage{height:calc(100svh - 41px)}
+ #arena .eventTitle{padding:0}
+ #arena .roundcoin{top:2px;left:2px;line-height:1;padding:1px 8px}
+ #arena .roundcoin b{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#arena .noticeFloat{display:none}#arena *{transition:none!important}}

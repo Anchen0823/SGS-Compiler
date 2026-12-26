@@ -7,7 +7,8 @@ const T=Tabletop, heroes=['zhangliao','simayi','diaochan','huatuo','lvbu','zhang
   controlsByUnit={event:'byEvent',card:'byCard',phase:'byPhase',turn:'byTurn',round:'byRound'},
   unitNames={event:'动作',card:'单牌',phase:'阶段',turn:'回合',round:'整轮'},
   seatInfo=['主公。除增加忍的指令外，摸牌阶段用突袭获得神司马懿的一张手牌。','已觉醒。弃牌阶段弃置一张牌获得一忍。用极略取得完杀消耗一忍。','增加暴怒时，弃一张牌发动离间。张辽视为对神吕布使用决斗。结束阶段不发动闭月。','神吕布受伤后，在出牌阶段弃一张手牌发动青囊，为其回复一点体力。','受到一点伤害后获得一枚暴怒。发动无前消耗两枚暴怒。','两次发动巧变，分别跳过摸牌与出牌。先取两张手牌，再移动一件装备。'];
-let match=null,unit='card',playing=false,timer=null,watch=0,sourceCache=null,flight=null,fastHint='';
+let match=null,unit='card',playing=false,timer=null,sourceCache=null,flight=null,fastHint='';
+const watch=0;
 const paint=(id,v)=>$(id).textContent=String(v);
 const pic=name=>'art/'+name+'.webp';
 function goldCard(id){
@@ -132,8 +133,8 @@ function focusEvent(p,t){
    next='接下来 · '+T.names[n.who]+' · '+T.phases[n.phase]+'阶段';
    if(!prev){
     title=t.base.round?'继续推演':'张辽先行';
-    detail=(t.base.round?'已完成 '+fmt(t.base.round)+' 轮':'点击「一张牌」看突袭，或按自动播放');
-    if(current.op==='A+'&&!t.base.round)detail='点击「一张牌」查看摸牌，或按自动播放';
+    detail=(t.base.round?'已完成 '+fmt(t.base.round)+' 轮':'点「一张牌」看突袭，或自动播放');
+    if(current.op==='A+'&&!t.base.round)detail='点「一张牌」摸牌，或自动播放';
    }else{
     title=prev.skill||({gear:'巧变',draw:'摸牌',discard:'弃牌',hurt:'受伤',heal:'回复',test:'判零'}[prev.kind])||T.phases[prev.phase]+'阶段';
     detail=T.names[prev.who]+' · '+prev.msg;
@@ -200,6 +201,10 @@ function renderRoom(notice=''){
 }
 function clearFlight(){if(flight){flight.remove();flight=null;}}
 function fly(e){
+ if(e){
+  const pulse={hurt:[4,'−1'],heal:[4,'+1'],rage:[4,'怒 +1'],plus:[1,'忍 +1'],minus:[1,'忍 −1'],wu:[4,'怒 −2']}[e.kind];
+  if(pulse)$('pos'+pulse[0]).append(el('span','noticeFloat '+e.kind,pulse[1]));
+ }
  if(!e||e.card===undefined||!document.body.animate||typeof matchMedia!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const xy=j=>{
   const q=$(j==='deck'?'stock':j==='discard'?'waste':'pos'+j).getBoundingClientRect();
