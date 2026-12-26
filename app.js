@@ -7,6 +7,7 @@ const examples=/*EXAMPLES*/[];
 const fmt=x=>x.toLocaleString('en-US');
 let program=null,state=null,history=[],busy=false,dirty=true,lastLine=-1,lastErr=-1,epoch=0,anchors=new Map(),filename='program';
 const src=$('src');
+/*ROOM*/
 $('common').textContent=S.shared;
 for(let i=0;i<examples.length;i++){
   const o=el('option','',examples[i].title);o.value=i;$('examples').append(o);
@@ -48,9 +49,11 @@ function controls(){
   for(const k of ['step','stmt'])$(k).disabled=dirty||busy||halted();
   $('run').disabled=dirty||halted();
   $('run').textContent=busy?'暂停':'运行到停机';
-  $('compile').disabled=busy;
+  $('compile').disabled=busy;$('toGame').disabled=busy;
+  $('toGame').textContent=dirty?'编译并入局':'返回牌桌';
+  if(match)refreshActions();
 }
-function stop(){busy=false;epoch++;}
+function stop(){busy=false;epoch++;pausePlay();clearFlight();}
 function invalidate(){
   stop();dirty=true;$('error').hidden=true;status('待编译','warn');$('hint').textContent='修改后请重新编译';
   $('mode').textContent='';$('boundary').textContent='';$('vars').replaceChildren(el('span','muted','编译后显示初始标记与变量。'));
@@ -131,12 +134,14 @@ function draw(message=''){
     $('jump').textContent=(row.to.length>1?(j?'正数分支 · ':'零分支 · '):'')+'张郃搬'+S.items[m.slot]+'，'+S.seats[m.from-1]+' → '+S.seats[m.to-1]+'，进入 '+to;
   }
   $('live').textContent=message;
-  status(h?'已停机':busy?'运行中':state.round?'已暂停':'已编译');controls();
+  status(h?'已停机':busy?'运行中':state.round?'已暂停':'已编译');controls();renderRoom(message);
 }
 function compile(){
   stop();
   try{
-    const p=S.compile(src.value);program=p;state=S.initial(p);dirty=false;history=[];
+    const p=S.compile(src.value);program=p;state=S.initial(p);dirty=false;history=[];match=T.initial(p);fastHint='';
+    const demo=examples.findIndex(x=>x.source===src.value);
+    $('demos').value=demo<0?'custom':String(demo);
     $('error').hidden=true;
     $('mode').textContent=p.mode==='direct'?'直接编码':'素数指数编码';
     const st=p.stats;
@@ -151,8 +156,9 @@ function compile(){
     if(e.line)mark(0,e.line,true);
   }
 }
-function saveState(){history.push(state);if(history.length>100)history.shift();}
+function saveState(){history.push({state,match});if(history.length>100)history.shift();}
 function advance(statement){
+  clearFlight();fastHint="";
   if(busy){stop();draw('已暂停，可从当前局面继续。');return;}
   if(dirty||halted())return;
   const token=++epoch;saveState();busy=true;controls();status('运行中');
@@ -162,7 +168,8 @@ function advance(statement){
     if(epoch!==token)return;
     try{
       const res=S.run(program,state,budget-(state.round-first),{statement,work:10000});
-      state=res.state;skipped+=res.skipped;
+      match=T.seek(program,match,res.state);state=res.state;skipped+=res.skipped;
+      if(match.reshaped)fastHint='长距离快进后已重配手牌，布局和标记保持精确。';
       const hit=state.round-first>=budget;
       if(res.halted||hit||statement&&program.rows[state.pc].op==='J'){
         stop();draw(hit&&!res.halted?'达到本次轮数上限，尚未停机。':skipped?'已合并等价循环，共跳过 '+fmt(skipped)+' 轮。':'');return;
@@ -185,11 +192,11 @@ src.onkeydown=e=>{
   if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();src.setRangeText('    ',src.selectionStart,src.selectionEnd,'end');invalidate();}
 };
 $('compile').onclick=compile;
-$('step').onclick=()=>{saveState();state=S.step(program,state);draw();};
+$('step').onclick=()=>{saveState();match=T.step(program,match,'round');state=match.base;draw();};
 $('stmt').onclick=()=>advance(true);
 $('run').onclick=()=>advance(false);
-$('reset').onclick=()=>{stop();history=[];state=S.initial(program);draw();};
-$('back').onclick=()=>{if(history.length){state=history.pop();draw();}};
+$('reset').onclick=()=>{stop();history=[];state=S.initial(program);match=T.initial(program);fastHint='';draw();};
+$('back').onclick=()=>{if(history.length){clearFlight();({state,match}=history.pop());fastHint='';draw();}};
 $('help').onclick=()=>{$('manual').open=true;$('manual').scrollIntoView({block:'start',behavior:'smooth'});};
 $('locate').onclick=()=>{$('search').value='';table();focusRow(true);};
 $('search').oninput=table;
@@ -211,5 +218,5 @@ $('upload').onchange=async()=>{
   }catch(e){$('error').textContent=e.message;$('error').hidden=false;}
   $('upload').value='';
 };
-$('examples').value='0';sample();
+initRoom();$('examples').value='0';sample();
 })();

@@ -1,0 +1,39 @@
+<section id="arena" aria-label="六人牌桌">
+<div class="mast">
+ <div class="sgtitle"><b>三国推演</b><span>六人局</span></div>
+ <div class="piles"><button id="stock" title="查看牌堆"><i></i>牌堆 <b id="leftDeck"></b></button><button id="waste" title="查看弃牌"><i></i>弃牌 <b id="leftWaste"></b></button><small id="wash"></small></div>
+ <div class="sgnav"><select id="demos" aria-label="牌桌示例"></select><button id="gotoLab">编辑程序</button><button id="sgHelp" title="推演说明" aria-label="推演说明">?</button></div>
+</div>
+<div class="hall">
+ <div class="stage">
+  <div class="field">
+   <div class="roundcoin"><small>第</small><b id="sgRound">1</b><small>轮</small></div>
+   <div class="chair c1" id="pos1"></div><div class="chair c2" id="pos2"></div><div class="chair c3" id="pos3"></div><div class="chair c4" id="pos4"></div><div class="chair c5" id="pos5"></div>
+   <div class="center" id="focusArea"></div>
+   <div class="phaseStrip"><b id="currentHero"></b><div id="phases"></div></div>
+  </div>
+  <div class="dock">
+   <div class="slots" id="slots"></div>
+   <div class="rack" id="rack"></div>
+   <div class="chair c0" id="pos0"></div>
+  </div>
+  <div class="transport">
+   <div class="rewind"><button id="sgReset" title="重新开始" aria-label="重新开始">↺</button><button id="sgBack" title="上一步" aria-label="上一步">↶</button></div>
+   <div class="units" id="units">
+    <button id="byEvent">动作</button><button id="byCard">一张牌</button><button id="byPhase">阶段</button><button id="byTurn">回合</button><button id="byRound">整轮</button>
+   </div>
+   <div class="playctrl"><select id="speed" aria-label="播放速度"><option value="2000">0.5×</option><option value="1000" selected>1×</option><option value="500">2×</option><option value="250">4×</option><option value="100">10×</option></select><button id="auto">▶ 自动</button><button id="sgFast" title="快速运行至停机">快进</button></div>
+  </div>
+ </div>
+ <aside class="side">
+  <div class="registers"><span>布局 <b id="sgPC"></b></span><span>忍 <b id="sgA"></b></span><span>暴怒 <b id="sgB"></b></span></div>
+  <div class="sghead"><b>程序</b><small id="sgLine"></small><button id="sgStmt">下一语句 ›</button></div>
+  <div class="snippet" id="snippet"></div>
+  <div class="bindings" id="sgVars"></div>
+  <div class="sghead"><b>战报</b><small id="sgStage"></small><button id="sgLog">本轮记录</button></div>
+  <div id="sgFeed" class="feed"></div>
+  <div id="sgNote" role="status"></div>
+ </aside>
+</div>
+<dialog id="sgDialog" aria-label="牌局详情"><div class="sghead"><b id="popTitle"></b><button id="closePop" aria-label="关闭">✕</button></div><div id="popContent"></div></dialog>
+</section>

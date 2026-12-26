@@ -6,7 +6,7 @@ const html=fs.readFileSync(process.argv[2]||__dirname+'/docs/index.html','utf8')
 const ids=new Map(), timers=[],files=[],blobs=[];
 class Widget{
   constructor(tag){
-    this.tag=tag; this.children=[];this.value='';this.className='';
+    this.tag=tag;this.style={setProperty:()=>{}};this.open=false; this.children=[];this.value='';this.className='';
     this.scrollTop=0;this.scrollLeft=0;this.clientHeight=280;this.offsetHeight=40;
     this.classList={toggle:()=>{},add:()=>{},remove:()=>{}};
   }
@@ -17,6 +17,8 @@ class Widget{
   replaceChildren(...items){this.txt='';this.children=[];this.append(...items)}
   getBoundingClientRect(){return {top:0}}
   click(){if(this.download){files.push(this.download);return}assert.ok(!this.disabled);this.onclick?.()}
+  showModal(){this.open=true}
+  close(){this.open=false}
   remove(){}
   scrollIntoView(){}
 }
@@ -25,7 +27,7 @@ for(const m of html.matchAll(/<(\w+)[^>]*? id="(\w+)"/g)){
 }
 const $=id=>{assert(ids.has(id),'missing element '+id);return ids.get(id)};
 const context=vm.createContext({document:{body:new Widget('body'),createElement:x=>new Widget(x),createDocumentFragment:()=>new Widget('fragment'),getElementById:$},
- getComputedStyle:()=>({lineHeight:'26px'}),setTimeout:f=>timers.push(f),
+ clearTimeout:()=>{},getComputedStyle:()=>({lineHeight:'26px'}),setTimeout:f=>timers.push(f),
  Blob,URL:{createObjectURL:b=>{blobs.push(b);return 'unit-test'},revokeObjectURL:()=>{}}});
 function flush(){let n=0;while(timers.length){assert(++n<500);timers.shift()();}}
 const code=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(code.length,2);
@@ -37,6 +39,20 @@ async function main(){
  assert.equal($('pc').textContent,'12345');
  assert.equal($('board').children.length,5);
  assert.equal($('rows').children.length,12);
+ assert.equal($('rack').children.length,4);assert.equal($('sgPC').textContent,'12345');
+ tap('byCard');assert.equal($('rack').children.length,5);assert.match($('focusArea').textContent,/突袭/);
+ const hand=$('rack').textContent;tap('sgBack');assert.equal($('rack').children.length,4);
+ tap('byCard');assert.equal($('rack').textContent,hand);
+ tap('byTurn');assert.equal($('currentHero').textContent,'神司马懿');
+ tap('byPhase');assert.match($('sgStage').textContent,/判定/);
+ tap('byRound');assert.equal($('sgPC').textContent,'42345');
+ tap('sgLog');assert($('sgDialog').open);tap('closePop');
+ tap('stock');assert($('sgDialog').open);tap('closePop');
+ tap('waste');tap('closePop');tap('sgReset');tap('byEvent');
+ tap('gotoLab');assert($('arena').hidden);tap('toGame');assert(!$('arena').hidden);
+ tap('sgReset');$('auto').click();$('auto').click();flush();assert.equal($('auto').textContent,'▶ 自动');
+ tap('sgFast');assert.match($('focusArea').textContent,/返回 7/);
+ tap('sgBack');tap('sgReset');tap('gotoLab');
  tap('step');assert.equal($('pc').textContent,'42345');
  tap('back');assert.equal($('pc').textContent,'12345');
  tap('stmt');assert.equal($('pc').textContent,'42315');

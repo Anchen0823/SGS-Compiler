@@ -19,10 +19,232 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 @media(max-width:930px){.layout{grid-template-columns:minmax(0,1fr)}main,.bar{padding-left:18px;padding-right:18px}.edit{min-height:285px}.toolbar{position:static}.editor{min-height:auto}.vm{padding-bottom:16px}.intro{padding:16px 0}.intro .muted{font-size:13px}}
 @media(max-width:550px){main,.bar{padding-left:10px;padding-right:10px}.bar{gap:6px;min-height:54px}.brand{gap:7px}.brand svg{width:27px;height:27px}.brand span{font-size:14px;padding-left:7px}.brand b{font-size:18px}.bar button{font-size:12px;padding:6px}.heading{padding:12px}.intro{gap:9px}.intro .buttons{width:100%}.intro select{flex:1;max-width:calc(100% - 88px)}.intro h1{font-size:21px}.layout{gap:12px}.edit{--lh:23px;--ef:14px;min-height:243px}.gutter{width:32px}.syntax,.source{left:32px;width:calc(100% - 32px);padding:12px 9px}.gutter{padding-top:12px}.vars{padding:10px 12px;min-height:65px}.vm{padding:0 11px 12px}.vm .heading{padding:12px 0}.metric{padding:8px}.metrics{gap:5px}.metric span{font-size:11px}.metric b{font-size:18px}.board :is(td,th):first-child{width:61px}.board td,.board th{font-size:11px;height:26px}.board th{line-height:1.2}.toolbar button{font-size:13px;padding:8px 7px}.stats{gap:8px}.data th,.data td{padding:8px}.inrow{padding:0 12px 10px}.wide{margin:12px 0}.wide .buttons{gap:5px}.wide .heading{gap:7px}.search{width:132px}.actions-right{margin-left:0}.editfoot{padding:8px 11px}.legend{padding:10px 12px}}
 footer a{color:var(--teal);text-underline-offset:3px}
+/* Wood, brass, ivory and evening light. One measurement space per playfield. */
+#arena{--g:#f8d999;--bone:#f2e5c7;--rule:#ad8c586e;--kai:"STKaiti","KaiTi","Kaiti SC","Songti SC","Noto Serif CJK SC","SimSun",serif;--ed:linear-gradient(135deg,#ffe3a0,#886333 22%,#5a3c22 49%,#e6c68a 71%,#87623c);background:#0b141b;color:var(--bone);min-height:100dvh;font-size:14px;color-scheme:dark;isolation:isolate;line-height:1.45}
+#arena [hidden],#arena[hidden],#lab[hidden]{display:none!important}
+#arena :is(button,select){background:linear-gradient(#39454a,#1b292f);border:1px solid #a88b59;border-radius:5px;color:var(--bone);text-shadow:0 1px 3px black;line-height:1.4;padding:7px 12px;box-shadow:inset 0 0 0 2px #0004,0 2px 5px #0003;transition:filter .12s;white-space:nowrap}
+#arena select{background-color:#16282e;max-width:100%}
+#arena :is(button,select):not(:disabled):hover{filter:brightness(1.2);border-color:#ffe2a3}
+#arena button:active:not(:disabled){translate:0 1px}
+#arena :is(button,select):focus-visible{outline:2px solid #ffecad;outline-offset:2px}
+#arena button:disabled{opacity:.52}
+#arena small{color:#bdb4a3;font-size:12px}
+#arena button.plain,#arena .piles button,#arena button.portrait,#arena button.namegear,#arena .slots button,#arena button.paper{background:transparent;padding:0;box-shadow:none;border:none;border-radius:0}
+#arena .mast,#arena .sgnav,#arena .sgtitle,#arena .sghead,#arena .piles,#arena .transport,#arena .units,#arena .rewind,#arena .playctrl,#arena .bindings,#arena .registers{display:flex;align-items:center;gap:10px}
+#arena .mast{height:58px;position:relative;padding:0 20px;border-bottom:2px solid #977448;background:linear-gradient(90deg,#241d19,#412d20 13%,#1b2125 40%,#141c20 80%,#33251d);box-shadow:0 4px 14px #0009;z-index:2}
+#arena .sgtitle b{font:bold 26px/1 var(--kai);letter-spacing:3px;color:var(--g);text-shadow:2px 2px 0 #532615,0 0 14px #ffbe4744}
+#arena .sgtitle span{font:600 12px var(--kai);background:#8f2c20;border:1px solid #d69762;outline:1px solid #7d3826;outline-offset:2px;padding:3px 5px;color:#fee2b9;letter-spacing:1px}
+#arena .piles{margin-left:22px;gap:20px}
+#arena .piles button{display:flex;align-items:center;gap:6px;color:#dbd1bb;font-size:13px}
+#arena .piles b{font:600 16px var(--mono);color:var(--g)}
+#arena .piles i{display:inline-block;width:14px;height:19px;border:1px solid #eed498;border-radius:2px;box-shadow:2px 2px #71523e,3px 3px #dab278;rotate:-10deg;background:repeating-linear-gradient(45deg,#232933 0 2px,#655339 2px 3px)}
+#arena #waste i{background:#ceb994;rotate:12deg}
+#arena .sgnav{margin-left:auto;min-width:0}
+#arena #sgHelp{border-radius:50%;width:31px;height:31px;padding:0;font:700 19px var(--kai)}
+#arena #gotoLab,#arena #auto{background:linear-gradient(#9b4935,#622417 80%);color:#ffedbe;border-color:#cc965e}
+#arena .hall{display:grid;grid-template-columns:minmax(0,1fr) clamp(252px,20vw,332px);height:calc(100dvh - 58px);min-height:545px}
+#arena .stage{display:grid;grid-template-rows:minmax(0,1fr) clamp(143px,22dvh,235px) 62px;position:relative;min-width:0;isolation:isolate;background:linear-gradient(180deg,#0003,#03172108 20%,#0001 47%,#0d1c2499 75%),url('art/river.webp') center 60%/cover}
+#arena .field{position:relative;container-type:size;isolation:isolate;box-shadow:inset 0 0 60px #090d10aa}
+#arena .field:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061115d9,transparent 30%);pointer-events:none}
+#arena .roundcoin{position:absolute;left:2%;top:4%;display:flex;align-items:center;justify-content:center;color:var(--g);gap:5px;font-family:var(--kai);border-block:1px solid var(--rule);padding:3px 12px;background:linear-gradient(90deg,#141c1e00,#0b1c2a99 35% 65%,#141c1e00);text-shadow:1px 2px 3px black}
+#arena .roundcoin b{font-size:23px}#arena .roundcoin small{color:#f3dfb2}
+#arena .chair{position:absolute;width:min(16.5cqw,33cqh,220px);aspect-ratio:.775;z-index:2;min-width:0;font-family:var(--kai);container-type:inline-size}
+#arena .c3{left:50%;top:3%;transform:translateX(-50%)}
+#arena .c2,#arena .c4{top:7%;transform:translateX(-50%)}
+#arena .c2{left:29.8%}#arena .c4{left:70.2%}
+#arena .c1,#arena .c5{top:43%;transform:translateY(-30%)}
+#arena .c1{left:2.6%}#arena .c5{right:2.6%}
+#arena .seatbox{position:absolute;inset:0;background:var(--ed);padding:3px;border:1px solid #190f09;box-shadow:0 4px 13px #000b,0 0 0 1px #cba76d8a;border-radius:7px}
+#arena .seatbox.acting{border-color:#ffdc6d;box-shadow:0 0 0 2px #ffbe44,0 0 14px 3px #e68d198c,0 6px 9px #000c}
+#arena button.portrait{display:block;width:100%;height:100%;position:relative;overflow:hidden;border-radius:4px;background:#211608;border:1px solid #362910}
+#arena .portrait img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 26%}
+#arena .portrait:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#160d0c70,transparent 28% 84%,#0c080964),linear-gradient(transparent 54%,#101111ce 84%,#100e0cf5);box-shadow:inset 0 0 14px #050303bd;z-index:1}
+#arena .portrait>*:not(img){position:absolute;z-index:2}
+#arena .camp{top:0;left:0;width:23%;height:23%;padding-top:2%;font:900 clamp(14px,14cqw,30px)/1.2 var(--kai);background:linear-gradient(135deg,#1e5486,#163453);clip-path:polygon(0 0,100% 0,95% 79%,50% 100%,0 79%);color:#fff5cd}
+#arena .camp.god{background:linear-gradient(130deg,#c28b28,#6c3016)}
+#arena .camp.gray{background:linear-gradient(135deg,#756567,#39343b)}
+#arena .vname{writing-mode:vertical-rl;top:23%;left:2%;letter-spacing:.045em;font:bold clamp(13px,13cqw,29px)/1.25 var(--kai);color:#fff7d9;text-shadow:1px 1px 2px #000,-1px -1px 2px #000,0 1px 6px black}
+#arena .vname.long{font-size:clamp(12px,11.2cqw,24px)}
+#arena .handcount{right:2%;bottom:18%;display:flex;gap:4px;align-items:center;background:#0c1012ed;box-shadow:0 0 0 1px #907344;padding:1% 4%;color:white;font:bold clamp(11px,10cqw,18px)/1.2 var(--mono);border-radius:3px}
+#arena .handcount:before{content:"";width:6cqw;height:8cqw;border:1px solid #ead39e;transform:rotate(-10deg);box-shadow:1.5px 1px 0 #cda978;background:#695244}
+#arena .gems{right:2%;top:4%;display:flex;flex-direction:column;gap:2cqw;align-items:center}
+#arena .gems i{width:8.7cqw;height:10.5cqw;display:block;border:1px solid #efffc7;background:radial-gradient(at 30% 30%,#ffffda 0 4%,#87f674 26%,#27a642 54%,#06511e 80%);border-radius:55% 10% 60% 55%;transform:rotate(-25deg);box-shadow:0 1px 2px 1px #13180bd4}
+#arena .gems .lost{background:#3b2525;border-color:#ae9686}
+#arena .skillband{bottom:1%;left:0;right:0;font:600 clamp(10px,9cqw,17px)/1.25 var(--kai);color:#ffe7a9}
+#arena .skillband i{font-style:normal;color:#d9c5a1;font-size:.8em;margin-right:5px}
+#arena .skillband .lord{color:#ffaf78}
+#arena .marktoken{left:25%;bottom:18%;text-shadow:0 1px 1px black;background:linear-gradient(110deg,#38215c,#634890);border:1px solid #e0b976;color:#fff5de;border-radius:4px;font:bold clamp(10px,10cqw,18px)/1.3 var(--kai);padding:0 4%;max-width:46%;text-overflow:ellipsis;overflow:hidden}
+#arena .marktoken.fire{background:linear-gradient(110deg,#7e2216,#b93d13)}
+#arena .equipline{position:absolute;display:flex;justify-content:center;place-items:center;top:calc(100% - 1px);left:0;width:100%;gap:2px;z-index:3}
+#arena button.namegear{display:flex;align-items:center;justify-content:center;gap:4px;font:600 clamp(10px,8.7cqw,16px)/1.5 var(--kai);color:#fae3af;background:linear-gradient(#372e27f2,#171513f0);padding:0 5%;border-radius:0 0 4px 4px;min-width:0;border:1px solid #b29866}
+#arena .eqpic{display:inline-block;width:1.5em;height:1.4em;border-radius:2px;background-position:center 41%;background-size:143% auto;vertical-align:middle;flex:none}
+#arena .equipline.multi .namegear{padding:1px;width:23%}#arena .multi .eqpic{width:100%}
+#arena .center{position:absolute;inset:50% 18% 10%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;z-index:1}
+#arena .eventTitle{font:700 clamp(22px,5.8cqh,40px)/1.2 var(--kai);color:#ffe09b;letter-spacing:.15em;text-shadow:0 2px 4px #090704,0 0 12px #371a08}
+#arena .eventText{max-width:100%;color:#fff4df;font:600 clamp(12px,2.95cqh,19px)/1.45 var(--kai);padding:4px 24px;background:linear-gradient(90deg,transparent,#061017ba 15% 85%,transparent);text-shadow:0 1px 3px #000}
+#arena .nextAction{font-size:clamp(11px,2.3cqh,15px);color:#d6e5ed;margin-top:3px;text-shadow:0 1px 2px #000,0 1px 4px black}
+#arena .spot{display:flex;flex-direction:column;gap:4px;align-items:center}
+#arena .center .paper{width:min(17cqh,15cqw);height:auto;pointer-events:auto;transform:rotate(-3deg)}
+#arena .center.hasCard{flex-direction:row;gap:16px}
+#arena .phaseStrip{position:absolute;bottom:2.4%;width:92%;left:4%;display:flex;align-items:center;justify-content:center;gap:15px;color:#ded7bf;z-index:3}
+#arena #phases{display:flex;align-items:center;gap:3px;font:600 clamp(12px,1.42cqw,17px)/1.7 var(--kai)}
+#arena #phases span{padding:1px clamp(9px,1.55cqw,21px);background:#06141bd1;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%,8px 50%)}
+#arena #phases .this{background:linear-gradient(#ffe4a1,#d8a355);color:#24190e;text-shadow:none}
+#arena #currentHero{font:700 17px var(--kai);color:#ffde97;text-shadow:0 2px 3px #000}
+#arena .dock{display:grid;container-type:size;grid-template-columns:19% minmax(0,1fr) 20%;align-items:center;gap:1%;isolation:isolate;border-block:2px solid #967348;box-shadow:0 -4px 14px #0006,inset 0 0 25px #130e0d;background:linear-gradient(#271e19c9,#13161aeb),repeating-linear-gradient(40deg,#403627 0 1px,#28221c 1px 6px);padding:0 1.5%;z-index:3}
+#arena .dock .c0{position:relative;width:min(91cqh,19cqw);justify-self:center;align-self:end;margin-bottom:1.1cqh}
+#arena .c0 .seatbox{border-radius:9px}
+#arena .slots{display:grid;grid-template-rows:repeat(5,1fr);height:94%;padding:0 2%;gap:3px;max-width:225px}
+#arena .slots button{display:flex;align-items:center;gap:6px;text-align:left;font:600 clamp(12px,8cqh,17px)/1.12 var(--kai);border:1px solid #8064449c;border-radius:3px;background:linear-gradient(#42372e,#211c18);color:#fae4b5;padding-left:6%}
+#arena .slots button:disabled{background:#0c100f6e;border-color:#615344;color:#cdbca2;font-weight:400;opacity:.7;font-size:clamp(11px,7cqh,14px)}
+#arena .slots button span:last-child{margin-left:auto;margin-right:6%;font:600 12px var(--mono)}
+#arena .rack{display:flex;justify-content:center;align-items:center;min-width:0;height:100%;container-type:size;padding:0 2px}
+#arena button.paper,#arena .paper{display:block;position:relative;flex:none;aspect-ratio:.724;container-type:inline-size;padding:0;background:#120e09;border:2px solid #171008;outline:1px solid #d2b681;border-radius:6%;overflow:hidden;box-shadow:0 4px 9px #0009;font-family:var(--kai);text-shadow:none;color:#16120e;transition:translate .15s}
+#arena .rack .paper{width:min(64cqh,calc((100cqw - 6px)/var(--count) - 4px));margin-inline:2px;min-width:min(19cqw,49cqh)}
+#arena .rack .packed{width:min(57cqh,25cqw);min-width:0;margin-inline:0}
+#arena .rack .packed:not(:first-child){margin-left:calc((98cqw - var(--count)*min(57cqh,25cqw))/(var(--count) - 1))}
+#arena .rack .paper:hover{translate:0 -7%;z-index:6;filter:brightness(1.07)}
+#arena .face{position:absolute;inset:2%;border:1px solid #bd9160;border-radius:4%;background:radial-gradient(ellipse,#faf5e8 23%,#eee4cc 72%,#c59560);box-shadow:inset 0 0 10px #ae6e369e;overflow:hidden}
+#arena .fig{position:absolute;inset:23% 1% auto 3%;aspect-ratio:1;background-image:url('art/ink.webp');background-size:400% 300%;mix-blend-mode:multiply}
+#arena .symbol{position:absolute;top:2%;left:3%;display:flex;flex-direction:column;align-items:center;font:bold 16cqw/1 'Times New Roman',serif;z-index:2}
+#arena .red{color:#b02418}
+#arena .cardName{position:absolute;top:6%;left:18%;width:82%;font:900 18cqw/1.2 var(--kai);white-space:nowrap;letter-spacing:.04em;text-align:center}
+#arena .cardName.one{font-size:25cqw;left:10%}#arena .cardName.long{font-size:14.4cqw;letter-spacing:-.05em}
+#arena .stamp{position:absolute;left:6%;bottom:4%;padding:1% 2%;color:#802d16;border:1px solid;border-radius:2px;font:bold 10cqw/1.05 var(--kai)}
+#arena .printed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#arena .transport{background:linear-gradient(180deg,#20292b,#131818);justify-content:center;gap:clamp(8px,1.7vw,27px);padding:0 9px;box-shadow:inset 0 -2px #493929;z-index:2}
+#arena .transport button,#arena .transport select{padding:8px clamp(8px,1.05vw,17px);font-weight:600;font-size:14px}
+#arena .units,#arena .playctrl,#arena .rewind{gap:5px}
+#arena .rewind button{font:23px/1 var(--sans);padding:7px 9px}
+#arena .transport .picked{color:#311d0a;text-shadow:0 1px #fff3c066;background:linear-gradient(#ffedb3,#cb9447);box-shadow:inset 0 0 0 2px #fce3a76e;border-color:#f0bb69}
+#arena .playctrl select{padding-inline:4px;font:14px var(--mono);height:37px}
+#arena .side{display:flex;flex-direction:column;min-width:0;min-height:0;color:#e3dfd6;border-left:2px solid #8b704d;background:linear-gradient(120deg,#17252d,#101a20 50%,#101a1e);box-shadow:inset 3px 0 20px #060c106b}
+#arena .registers{padding:13px 10px;gap:8px;justify-content:space-around;border-bottom:1px solid var(--rule);font-size:12px;color:#b5bfc3}
+#arena .registers span{display:flex;flex-direction:column;min-width:0}
+#arena .registers b{color:#f7dfac;font:600 19px/1.5 var(--mono);overflow-x:auto;scrollbar-width:thin;white-space:nowrap}
+#arena #sgB{color:#fc9d78}#arena #sgA{color:#d9b3fc}
+#arena .sghead{height:43px;flex:none;padding:0 13px;background:linear-gradient(#363029,#292521);border-block:1px solid #91724970;color:var(--g)}
+#arena .sghead b{font:600 16px var(--kai);letter-spacing:1px}
+#arena .sghead button{font-size:12px;margin-left:auto;padding:3px 7px;background:#231f18;border-color:#816746}
+#arena .snippet{padding:9px 0;background:#080f1580;font:13px/1.65 var(--mono);overflow:auto;flex:0 1 25%;min-height:68px}
+#arena .sourceRow{width:max-content;min-width:100%;padding-right:10px;display:block;white-space:pre;color:#dfddd0;tab-size:3}
+#arena .sourceRow em{display:inline-block;width:33px;text-align:right;color:#8f9b9f;font-style:normal;padding-right:10px;font-size:12px;user-select:none}
+#arena .sourceRow:first-child{color:#a7c4bf}
+#arena .sourceRow.hit{background:#614825;color:#ffe2a3;box-shadow:inset 3px 0 #ffcd6a}
+#arena .bindings{font:13px/1.45 var(--mono);padding:10px 14px;overflow-wrap:anywhere;color:#aedbc9;max-height:16%;overflow:auto;display:block}
+#arena .feed,#arena .snippet{scrollbar-color:#88775b64 #10171a;scrollbar-width:thin}
+#arena .feed{min-height:72px;flex:1;overflow-y:auto;padding:5px 12px}
+#arena .record{padding:6px 1px;color:#e1e1d9;border-bottom:1px dotted #ffffff1c;font-size:13px;overflow-wrap:anywhere;line-height:1.55}
+#arena .record b{color:#e0c293;font-weight:550}
+#arena .record i{font-style:normal;color:#9bd6d1}
+#arena .record small{display:block;line-height:1.6;color:#96a6ac}
+#arena #sgNote{margin-top:auto;padding:10px 12px;color:#dad2bf;border-top:1px solid var(--rule);font-size:12px;overflow-wrap:anywhere;line-height:1.65}
+#arena dialog{padding:0;border:1px solid #caab76;background:#17262b;color:#f3e3c8;max-width:min(94vw,570px);width:530px;max-height:89dvh;box-shadow:0 15px 100px #0009;border-radius:7px;overflow-y:auto;overscroll-behavior:contain}
+#arena dialog::backdrop{background:#080806ab;backdrop-filter:blur(2px)}
+#arena dialog .sghead{position:sticky;top:0;z-index:3}
+#arena #popContent{padding:16px;line-height:1.7;overflow-wrap:anywhere}
+#arena #popContent p{margin-bottom:9px}
+#arena .collection{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:8px 0}
+#arena .collection .paper{width:min(90px,22vw)}
+#arena .heroZoom{max-height:280px;max-width:45%;border:1px solid #dcc080;border-radius:4px}
+#arena .popHero{display:flex;gap:15px;align-items:center}
+#arena .solo .paper{width:min(300px,63vw);margin:0 auto 12px;pointer-events:none}
+#arena .flight{position:fixed;pointer-events:none;z-index:20;width:66px;transform-origin:center}
+@media(max-width:1140px){#arena .transport{gap:8px}#arena .transport button{padding:7px 8px;font-size:13px}#arena .rewind button{font-size:20px}#arena .playctrl select{font-size:12px;height:34px}#arena .slots button{gap:4px}#arena .slots button span:last-child{display:none}}
+@media(max-width:935px){#arena .hall{display:block;height:auto;min-height:0}#arena .stage{height:calc(100dvh - 54px);min-height:540px;max-height:900px}#arena .side{height:540px;border:0}#arena .mast{height:54px;padding-inline:12px}#arena .piles{margin-left:8px;gap:12px}#arena .sgtitle b{font-size:22px}#arena .piles small{display:none}#arena .snippet{flex-basis:30%}#arena .registers span{flex-direction:row;align-items:center;gap:8px}#arena .registers{padding:5px}}
+@media(max-width:710px){
+ #arena .sgtitle b{font-size:20px;letter-spacing:1px}#arena .sgtitle span{display:none}#arena .piles button{font-size:11px;gap:3px}#arena .piles b{font-size:12px}#arena .piles i{width:10px;height:13px}
+ #arena .mast{height:auto;min-height:47px;padding:6px 9px;flex-wrap:wrap;gap:7px}#arena .sgnav{gap:6px}#arena .sgnav select,#arena #gotoLab{font-size:12px;padding:6px 7px}
+ #arena #demos{width:126px}#arena #sgHelp{height:27px;width:27px;font-size:16px}
+ #arena .stage{height:calc(100svh - 52px);grid-template-rows:minmax(0,1fr) clamp(110px,18svh,160px) 94px;max-height:880px;min-height:535px}
+ #arena .transport{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;padding:6px 10px}
+ #arena .units{grid-column:1/-1;grid-row:1}#arena .units button,#arena .playctrl button{flex:1}
+ #arena .transport button{font-size:14px;padding:7px 6px}#arena .rewind button{font-size:19px;width:36px}
+ #arena .playctrl select{height:35px;font-size:14px}#arena .phaseStrip{width:99%;left:.5%;gap:5px}
+ #arena #phases{font-size:12px;flex:1}#arena #phases span{flex:1;text-align:center;padding:3px 0 3px 3px}
+ #arena #currentHero{font-size:12px;max-width:16%}#arena .dock{grid-template-columns:17% minmax(0,1fr) 23%}
+ #arena .dock .c0{width:min(80cqh,23cqw)}
+ #arena .slots button{font-size:10px;gap:0;justify-content:center;padding:0}#arena .slots .eqpic{display:none}#arena .slots button:disabled{font-size:10px}
+ #arena .rack .paper{margin-inline:0;width:min(59cqh,27cqw);min-width:0}#arena .rack .paper:not(:first-child){margin-left:calc((98cqw - var(--count)*min(59cqh,27cqw))/(var(--count) - 1))}
+ #arena .rack .packed{width:min(59cqh,30cqw)}#arena .rack .packed:not(:first-child){margin-left:calc((98cqw - var(--count)*min(59cqh,30cqw))/(var(--count) - 1))}
+}
+@media(max-width:580px) and (orientation:portrait){
+ #arena .mast{display:grid;grid-template-columns:1fr auto;grid-template-rows:31px 24px;padding:5px 9px;gap:3px}
+ #arena .sgnav{grid-column:2;grid-row:1}#arena .piles{margin:0;grid-row:2;grid-column:1/-1;justify-content:space-between;padding:0 7px}#arena .piles small{display:inline;font-size:11px}
+ #arena .stage{height:min(174vw,calc(100svh - 70px));min-height:562px;grid-template-rows:minmax(0,1fr) clamp(103px,29vw,149px) 94px}
+ #arena .chair{width:min(26.4cqw,26cqh)}#arena .c2{left:18%}#arena .c4{left:82%}#arena .c3{top:3%}#arena .c2,#arena .c4{top:5%}
+ #arena .c1,#arena .c5{top:46%;width:min(23cqw,21cqh);transform:none}#arena .c1{left:1.5%}#arena .c5{right:1.5%}
+ #arena .roundcoin{top:auto;bottom:10%;left:2%;font-size:11px;padding:1px 8px}#arena .roundcoin b{font-size:16px}
+ #arena .center,#arena .center.hasCard{inset:39% 24.5% 10%;flex-direction:column;gap:6px}
+ #arena .center .paper{width:min(15cqw,13cqh)}
+ #arena .eventTitle{font-size:19px}#arena .eventText{font-size:12px;padding:3px 5px}
+ #arena .nextAction{font-size:10.5px}#arena .spot{gap:2px}
+ #arena .seatbox{padding:2px}#arena .skillband{font-size:10px}#arena .marktoken{font-size:10px}
+ #arena .gems i{border-width:.6px}#arena .equipline .namegear{font-size:11px}
+ #arena .slots{height:87%}#arena .dock .c0{width:22.5cqw;align-self:center}
+ #arena #phases span{clip-path:none;border-radius:2px;padding:3px 1px}
+}
+@media(max-width:368px){#arena .sgtitle b{font-size:17px}#arena #demos{width:98px}#arena .sgnav{gap:3px}}
+@media(orientation:landscape) and (max-height:550px){
+ #arena .hall{height:auto;display:block;min-height:0}#arena .side{height:460px}
+ #arena .mast{height:41px;min-height:0;padding:2px 10px}#arena .stage{height:calc(100dvh - 41px);min-height:314px;grid-template-rows:minmax(0,1fr) clamp(76px,23dvh,125px) 43px}
+ #arena .transport{display:flex;gap:7px;padding:3px}#arena .transport button{font-size:12px;padding:6px 7px}
+ #arena .piles small,#arena .sgtitle span{display:none}#arena .skillband{font-size:9px}#arena .marktoken{font-size:9px}
+ #arena .c2,#arena .c4{top:3%}#arena .c1,#arena .c5{top:31%}
+ #arena .center,#arena .center.hasCard{inset:49% 17% 11%;gap:8px}
+ #arena .eventTitle{font-size:17px}#arena .eventText,#arena .nextAction{font-size:11px;line-height:1.25;margin:0;padding-block:1px}
+ #arena .spot{gap:1px}#arena #phases{font-size:10px}#arena #currentHero{font-size:11px}#arena .phaseStrip{bottom:1%}
+ #arena .dock{grid-template-columns:24% minmax(0,1fr) 18%}#arena .slots{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:2px}
+ #arena .slots button,#arena .slots button:disabled{padding:0;justify-content:center;font-size:10px}#arena .slots .eqpic{display:none}
+ #arena .chair{width:min(15cqw,33cqh)}
+ #arena .rack .paper,#arena .rack .packed{width:62cqh;margin:0 2px!important}#arena .dock .c0{width:min(90cqh,17cqw)}
+}
+
 </style>
 </head>
 <body>
-<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#007565"/><path d="M10 11h16M12 20h17M10 29h17" stroke="white" stroke-width="3.3" stroke-linecap="round"/><circle cx="30" cy="10" r="3.4" fill="#a7f3ce"/></svg><b>SGS·C</b><span>三国杀编译器</span></div><div class="buttons"><button id="help" class="flat">语法手册</button><button id="save">保存源码</button></div></div></header>
+<section id="arena" aria-label="六人牌桌">
+<div class="mast">
+ <div class="sgtitle"><b>三国推演</b><span>六人局</span></div>
+ <div class="piles"><button id="stock" title="查看牌堆"><i></i>牌堆 <b id="leftDeck"></b></button><button id="waste" title="查看弃牌"><i></i>弃牌 <b id="leftWaste"></b></button><small id="wash"></small></div>
+ <div class="sgnav"><select id="demos" aria-label="牌桌示例"></select><button id="gotoLab">编辑程序</button><button id="sgHelp" title="推演说明" aria-label="推演说明">?</button></div>
+</div>
+<div class="hall">
+ <div class="stage">
+  <div class="field">
+   <div class="roundcoin"><small>第</small><b id="sgRound">1</b><small>轮</small></div>
+   <div class="chair c1" id="pos1"></div><div class="chair c2" id="pos2"></div><div class="chair c3" id="pos3"></div><div class="chair c4" id="pos4"></div><div class="chair c5" id="pos5"></div>
+   <div class="center" id="focusArea"></div>
+   <div class="phaseStrip"><b id="currentHero"></b><div id="phases"></div></div>
+  </div>
+  <div class="dock">
+   <div class="slots" id="slots"></div>
+   <div class="rack" id="rack"></div>
+   <div class="chair c0" id="pos0"></div>
+  </div>
+  <div class="transport">
+   <div class="rewind"><button id="sgReset" title="重新开始" aria-label="重新开始">↺</button><button id="sgBack" title="上一步" aria-label="上一步">↶</button></div>
+   <div class="units" id="units">
+    <button id="byEvent">动作</button><button id="byCard">一张牌</button><button id="byPhase">阶段</button><button id="byTurn">回合</button><button id="byRound">整轮</button>
+   </div>
+   <div class="playctrl"><select id="speed" aria-label="播放速度"><option value="2000">0.5×</option><option value="1000" selected>1×</option><option value="500">2×</option><option value="250">4×</option><option value="100">10×</option></select><button id="auto">▶ 自动</button><button id="sgFast" title="快速运行至停机">快进</button></div>
+  </div>
+ </div>
+ <aside class="side">
+  <div class="registers"><span>布局 <b id="sgPC"></b></span><span>忍 <b id="sgA"></b></span><span>暴怒 <b id="sgB"></b></span></div>
+  <div class="sghead"><b>程序</b><small id="sgLine"></small><button id="sgStmt">下一语句 ›</button></div>
+  <div class="snippet" id="snippet"></div>
+  <div class="bindings" id="sgVars"></div>
+  <div class="sghead"><b>战报</b><small id="sgStage"></small><button id="sgLog">本轮记录</button></div>
+  <div id="sgFeed" class="feed"></div>
+  <div id="sgNote" role="status"></div>
+ </aside>
+</div>
+<dialog id="sgDialog" aria-label="牌局详情"><div class="sghead"><b id="popTitle"></b><button id="closePop" aria-label="关闭">✕</button></div><div id="popContent"></div></dialog>
+</section>
+
+<div id="lab" hidden>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#007565"/><path d="M10 11h16M12 20h17M10 29h17" stroke="white" stroke-width="3.3" stroke-linecap="round"/><circle cx="30" cy="10" r="3.4" fill="#a7f3ce"/></svg><b>SGS·C</b><span>三国杀编译器</span></div><div class="buttons"><button id="toGame" class="accent">返回牌桌</button><button id="help" class="flat">语法手册</button><button id="save">保存源码</button></div></div></header>
 <main>
 <div class="row intro"><div><h1>把代码编译成三国杀局面</h1><p class="muted">五件装备记录执行位置，忍和暴怒保存数据。每轮由张郃移动一件装备。</p></div><div class="buttons actions-right"><select id="examples" aria-label="程序示例"></select><button id="import">打开文件</button><input type="file" id="upload" accept=".sgs,.txt" hidden></div></div>
 <div class="layout">
@@ -59,8 +281,8 @@ footer a{color:var(--teal);text-underline-offset:3px}
 <li>「忍 +1」时司马懿从两张摸到四张，弃一得忍。其他行被突袭后只有一张，摸至三张。「忍 −1」时尚无完杀才发动极略取得完杀。</li>
 <li>「暴怒 +1」由离间制造一次决斗，目标神吕布不出杀，受伤后由华佗补回。两轮增加两枚才相当于第二计数器加一。「暴怒 −2」时神吕布尚无无双才发动无前，目标张辽。</li>
 <li>测试行不改变标记，分别按零或正数跳转。中间移位只维持手牌循环和搬动装备。每次移动保证只有一个数字变化。返回行读取数据，常量返回值直接记在该行。</li></ol>
-<p>每个程序生成自己的只读策略表。JSON 含起始状态、策略、编码和源码，策略 CSV 用于查看跳转，逐轮 CSV 从初始局面记录每一轮的动作和前后状态，最多 10,000 轮或约 400 万字符。模型允许无限记数，需要六人按表操作。这里模拟手牌循环所对应的标记和装备变化，未连接实际游戏客户端。</p></details>
-</section><footer class="small">SGS·C 1.0　·　六人身份局抽象模型　·　本地运行　·　<a href="https://github.com/Anchen0823/SGS-Compiler" target="_blank" rel="noopener noreferrer">GitHub 源码</a></footer></main>
+<p>每个程序生成自己的只读策略表。JSON 含起始状态、策略、编码和源码，策略 CSV 用于查看跳转，逐轮 CSV 从初始局面记录每一轮的动作和前后状态，最多 10,000 轮或约 400 万字符。模型允许无限记数，需要六人按表操作。牌桌拆解为六名武将各六个阶段，并对每张实体牌跟踪去向，未连接实际游戏客户端。</p></details>
+</section><footer class="small">SGS·C 2.0　·　六人身份局抽象模型　·　本地运行　·　<a href="https://github.com/Anchen0823/SGS-Compiler" target="_blank" rel="noopener noreferrer">GitHub 源码</a></footer></main></div>
 <script>/* SGS-C · a tiny natural-number language targeting public Sanguosha layouts.
    All source is parsed as data. No eval, external packages or network calls. */
 'use strict';
@@ -548,6 +770,203 @@ function trace(p,limit=10000,maxChars=4000000){
 return {compile,parse,lower,step,run,decode,initial,result,move,pick,csv,trace,desc,rules,items,seats,shared};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SGSC;
+
+/* Six-seat execution trace for SGS·C. Card order and choices are deterministic.
+   A compiled edge is committed only when all six turns have finished. */
+'use strict';
+const Tabletop=(()=>{
+const S=typeof SGSC!=='undefined'?SGSC:require('./compiler.js');
+const names=['张辽','神司马懿','貂蝉','华佗','神吕布','张郃'];
+const phases=['准备','判定','摸牌','出牌','弃牌','结束'];
+const hp0=[5,3,3,3,5,4];
+const cards=[], gear=[], suit='♠♣♥♦', rank=' A23456789TJQK';
+function add(name,pips,art,type='基本'){
+ for(const [i,list] of pips.split('/').entries())for(const value of list){
+  const id=cards.length;
+  const c={id,name,suit:suit[i],rank:value==='T'?'10':value,red:i>=2,art,type};
+  if(!suit[i]||rank.indexOf(value)<1)throw Error('无效花色点数');
+  cards.push(c);
+  if(S.items.includes(name))gear[S.items.indexOf(name)]=id;
+ }
+}
+// Rank lists in spade/club/heart/diamond order. Standard + EX + 军争 + 木牛流马.
+add('杀','78899TT/2345678899TTJJ/TTJ/6789TK',0);
+add('火杀','//47T/45',0);add('雷杀','45678/5678',0);
+add('闪','//2289JQK/223456677889TTJJJ',1);add('桃','//34566789Q/23Q',2);add('酒','39/39//9',3);
+for(const [name,v,a] of [
+ ['过河拆桥','34Q/34/Q',5],['顺手牵羊','34J///34',6],['决斗','A/A//A',4],
+ ['借刀杀人','/QK',0],['无中生有','//789J',6],['无懈可击','JK/QK/AK/Q',7],
+ ['铁索连环','JQ/TJQK',6],['火攻','//23/Q',5],['万箭齐发','//A',5],
+ ['南蛮入侵','7K/7',4],['桃园结义','//A',2],['五谷丰登','//34',6],
+ ['闪电','A//Q',5],['乐不思蜀','6/6/6',7],['兵粮寸断','T/4',11]
+])add(name,v,a,'锦囊');
+for(const [name,v,a] of [
+ ['诸葛连弩','/A//A',5],['青釭剑','6',8],['雌雄双股剑','2',8],['寒冰剑','2',8],
+ ['古锭刀','A',0],['贯石斧','///5',4],['青龙偃月刀','5',0],['丈八蛇矛','Q',4],
+ ['方天画戟','///Q',4],['朱雀羽扇','///A',7],['麒麟弓','//5',5],
+ ['八卦阵','2/2',9],['仁王盾','/2',9],['藤甲','2/2',9],['白银狮子','/A',9],
+ ['绝影','5',10],['爪黄飞电','//K',10],['骅骝','///K',10],['的卢','/5',10],
+ ['大宛','K',10],['赤兔','//5',10],['紫骍','///K',10],['木牛流马','///5',11]
+])add(name,v,a,'装备');
+const virtual=cards.length;
+cards.push({id:virtual,name:'决斗',art:4,suit:'',rank:'虚',type:'视为'});
+const pool=cards.slice(0,virtual).map(c=>c.id).filter(id=>!gear.includes(id));
+const label=id=>cards[id].suit+cards[id].rank+'【'+cards[id].name+'】';
+function requireThat(ok,why){if(!ok)throw Error(why)}
+function random(t,n){
+ t.seed=(Math.imul(t.seed,1664525)+1013904223)>>>0;
+ return Math.floor(t.seed*n/4294967296);
+}
+function shuffle(t){
+ for(let i=t.deck.length-1;i>0;i--){
+  const j=random(t,i+1);[t.deck[i],t.deck[j]]=[t.deck[j],t.deck[i]];
+ }
+}
+function initial(p,s=S.initial(p),seed=740){
+ const t={base:s,a:s.a,rage:s.rage,pc:s.pc,index:0,deck:pool.slice(),discard:[],hands:[],hp:hp0.slice(),
+   seed,washes:0,log:[],last:null,reshaped:false};
+ shuffle(t);
+ for(const count of p.hands)t.hands.push(t.deck.splice(-count));
+ return t;
+}
+function copy(t){
+ return {...t,hands:t.hands.map(x=>x.slice()),hp:t.hp.slice(),deck:t.deck.slice(),
+  discard:t.discard.slice(),log:t.log.slice()};
+}
+const halted=(p,t)=>p.rows[t.base.pc].op==='H';
+function plan(p,base){
+ const row=p.rows[base.pc],op=row.op;
+ if(op==='H')return [];
+ const events=[];
+ for(let who=0;who<6;who++)for(let phase=0;phase<6;phase++){
+  const push=(kind,msg,arg,skill)=>events.push({kind,msg,arg,skill,who,phase});
+  const cost=skill=>push('discard','弃置',0,skill);
+  if(phase===0)push('pass',names[who]+'开始回合');
+  if(phase===1)push('pass','判定区为空');
+  if(phase===2){
+   if(who===0&&op!=='A+')push('take','放弃摸牌，获得神司马懿的',1,'突袭');
+   else if(who===5){
+    cost('巧变');
+    push('take','跳过摸牌，获得张辽的',0,'巧变');
+    push('take','获得神司马懿的',1,'巧变');
+   }else{push('draw','摸到',1);push('draw','摸到',2);}
+  }
+  if(phase===3){
+   if(who===1&&op==='A-')push('minus','消耗一忍，本回合获得完杀',null,'极略');
+   else if(who===2&&op==='R+'){
+    cost('离间');
+    push('duel','张辽视为对神吕布使用决斗',null,'离间');
+    push('hurt','神吕布不打出杀，受到 1 点伤害');
+    push('rage','神吕布获得一枚暴怒',null,'狂暴');
+   }else if(who===3&&op==='R+'){
+    cost('青囊');push('heal','神吕布回复 1 点体力',null,'青囊');
+   }else if(who===4&&op==='B-')push('wu','消耗两暴怒，对张辽发动无前',null,'无前');
+   else if(who===5){
+    cost('巧变');
+    const b=S.pick(row,base);
+    if(row.to.length>1)push('test',(op==='ZA'?'忍':'暴怒')+(b?'为正，走正数分支':'为零，走零分支'));
+    const dest=row.to[b],m=S.move(base.pc,dest);
+    push('gear','跳过出牌，'+S.items[m.slot]+'　'+names[m.from-1]+' → '+names[m.to-1],{...m,dest},'巧变');
+   }else push('pass','不出牌');
+  }
+  if(phase===4){
+   const count=[op==='A+'?1:0,op==='A+'?1:0,op==='R+'?1:2,op==='R+'?1:2,2,0][who];
+   if(!count)push('pass','手牌未超限');
+   for(let i=0;i<count;i++)push('discard','弃置',i+1);
+   if(who===1&&op==='A+')push('plus','弃牌阶段弃置一张牌，获得一忍',null,'忍戒');
+  }
+  if(phase===5)push('pass',who===2?'不发动闭月，回合结束':names[who]+'结束回合');
+ }
+ return events;
+}
+function perform(t,e,quiet){
+ const {kind:k,who:i,arg}=e;
+ const hand=t.hands[i];let card,from,to,washed=false;
+ switch(k){
+  case 'draw':
+   if(!t.deck.length){
+    requireThat(t.discard.length,'牌堆耗尽');
+    t.deck=t.discard;t.discard=[];shuffle(t);t.washes++;washed=true;
+   }
+   card=t.deck.pop();hand.push(card);from='deck';to=i;break;
+  case 'take':{
+   const src=t.hands[arg];requireThat(src.length>0,'目标没有手牌');
+   card=src.splice(random(t,src.length),1)[0];hand.push(card);from=arg;to=i;break;
+  }
+  case 'discard':
+   requireThat(hand.length>0,'没有可弃的手牌');
+   card=hand.shift();t.discard.push(card);from=i;to='discard';break;
+  case 'plus': t.a++;break;
+  case 'minus': requireThat(t.a>0n,'忍不足');t.a--;break;
+  case 'wu': requireThat(t.rage>=2n&&t.rage%2n===0n,'暴怒不足或处于半步');t.rage-=2n;break;
+  case 'rage':t.rage++;break;
+  case 'duel':card=virtual;from=0;to=4;break;
+  case 'hurt':t.hp[4]--;break;
+  case 'heal':t.hp[4]++;break;
+  case 'gear':
+   requireThat(Number(t.pc[arg.slot])===arg.from,'装备位置错误');
+   t.pc=arg.dest;card=gear[arg.slot];from=arg.from-1;to=arg.to-1;break;
+ }
+ t.index++;
+ if(quiet)return;
+ const msg=(washed?'重洗弃牌堆。':'')+e.msg+
+  (['take','draw','discard'].includes(k)?label(card):'');
+ t.last={...e,round:t.base.round+1,card,from,to,msg,washed};
+ t.log.push(t.last);if(t.log.length>180)t.log.shift();
+}
+function finish(p,t){
+ const s=S.step(p,t.base);
+ requireThat(s.pc===t.pc&&s.a===t.a&&s.rage===t.rage,'牌局与目标指令不一致');
+ requireThat(t.hands.every((h,i)=>h.length===p.hands[i]&&t.hp[i]===hp0[i]),'手牌或体力未复原');
+ t.base=s;t.index=0;
+}
+function step(p,old,unit='card'){
+ if(halted(p,old))return old;
+ const t=copy(old);let events=plan(p,t.base);
+ for(;;){
+  const e=events[t.index];perform(t,e,false);
+  if(t.index===events.length){
+   finish(p,t);
+   if(unit==='card'&&t.last.card===undefined&&!halted(p,t)){
+    events=plan(p,t.base);continue;
+   }
+   break;
+  }
+  const next=events[t.index];
+  if(unit==='event'||unit==='card'&&t.last.card!==undefined||
+     unit==='phase'&&(next.who!==e.who||next.phase!==e.phase)||
+     unit==='turn'&&next.who!==e.who)break;
+ }
+ return t;
+}
+// For an accelerated jump, replay the actual card movements whenever practical.
+// The optimized register machine does not depend on card identities.
+function seek(p,old,target){
+ if(target.round===old.base.round)return old;
+ if(target.round-old.base.round>200000){
+  const t=initial(p,target,old.seed);t.reshaped=true;return t;
+ }
+ const t=copy(old),cache=new Map();
+ if(target.round-t.base.round>2)t.log=[];
+ while(t.base.round<target.round){
+  const row=p.rows[t.base.pc],key=t.base.pc+':'+S.pick(row,t.base);
+  requireThat(row.op!=='H','不能越过停机点');
+  if(!cache.has(key))cache.set(key,plan(p,t.base));
+  const events=cache.get(key),quiet=target.round-t.base.round>2;
+  while(t.index<events.length)perform(t,events[t.index],quiet);
+  finish(p,t);
+ }
+ requireThat(t.pc===target.pc&&t.a===target.a&&t.rage===target.rage,'快进结果错误');
+ return t;
+}
+function check(t){
+ const all=t.hands.flat().concat(t.deck,t.discard,gear);
+ requireThat(all.length===virtual&&new Set(all).size===virtual&&all.every(x=>x>=0&&x<virtual),'卡牌不守恒');
+ return true;
+}
+return {names,phases,hp0,initial,plan,step,seek,cards,gear,virtual,check,halted,label};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Tabletop;
 </script>
 <script>'use strict';
 (()=>{
@@ -558,6 +977,281 @@ const examples=[{"name":"sum","title":"加法 · 4 + 3","source":"// 把 x 逐�
 const fmt=x=>x.toLocaleString('en-US');
 let program=null,state=null,history=[],busy=false,dirty=true,lastLine=-1,lastErr=-1,epoch=0,anchors=new Map(),filename='program';
 const src=$('src');
+// In the same scope as the editor: state always denotes a committed round.
+// match stores the partial round, the actual card zones and the undoable log.
+const T=Tabletop, heroes=['zhangliao','simayi','diaochan','huatuo','lvbu','zhanghe'],
+  weapons=['qinggang','renwang','jueying','chitu','muniu'],
+  skills=['突袭','忍戒 · 极略','离间 · 闭月','青囊 · 急救','狂暴 · 无前','巧变'],
+  kinds=['武器','防具','坐骑 +1','坐骑 −1','宝物'],
+  controlsByUnit={event:'byEvent',card:'byCard',phase:'byPhase',turn:'byTurn',round:'byRound'},
+  unitNames={event:'动作',card:'单牌',phase:'阶段',turn:'回合',round:'整轮'},
+  seatInfo=['主公。除增加忍的指令外，摸牌阶段用突袭获得神司马懿的一张手牌。','已觉醒。弃牌阶段弃置一张牌获得一忍。用极略取得完杀消耗一忍。','增加暴怒时，弃一张牌发动离间。张辽视为对神吕布使用决斗。结束阶段不发动闭月。','神吕布受伤后，在出牌阶段弃一张手牌发动青囊，为其回复一点体力。','受到一点伤害后获得一枚暴怒。发动无前消耗两枚暴怒。','两次发动巧变，分别跳过摸牌与出牌。先取两张手牌，再移动一件装备。'];
+let match=null,unit='card',playing=false,timer=null,watch=0,sourceCache=null,flight=null,fastHint='';
+const paint=(id,v)=>$(id).textContent=String(v);
+const pic=name=>'art/'+name+'.webp';
+function goldCard(id){
+ const c=T.cards[id],g=T.gear.indexOf(id),card=el('button','paper');
+ card.setAttribute('aria-label',T.label(id));card.title=T.label(id);
+ if(g!==-1){
+  const img=el('img','printed');img.src=pic(weapons[g]);img.alt=c.name;card.append(img);
+ }else{
+  const inner=el('span','face'),symbol=el('span','symbol'+(c.red?' red':''));
+  symbol.append(el('span','',c.rank),el('span','',c.suit));
+  const caption=el('span','cardName'+(c.name.length===1?' one':c.name.length>3?' long':'')+(['桃','火杀','闪'].includes(c.name)?' red':''),c.name);
+  const fig=el('span','fig');
+  fig.style.backgroundPosition=((c.art%4)*100/3)+'% '+(Math.floor(c.art/4)*50)+'%';
+  inner.append(fig,symbol,caption,el('span','stamp',c.type));card.append(inner);
+ }
+ card.onclick=()=>showCard(id);
+ return card;
+}
+function stackOf(ids){
+ const div=el('div','collection');
+ for(const id of ids)div.append(goldCard(id));
+ return div;
+}
+function pausePlay(){
+ playing=false;
+ if(timer!==null){clearTimeout(timer);timer=null;}
+ if(match)refreshActions();
+}
+function popup(title,...nodes){
+ pausePlay();
+ paint('popTitle',title);$('popContent').replaceChildren(...nodes);
+ const box=$('sgDialog');
+ if(!box.open)box.showModal();
+ box.scrollTop=0;
+}
+function showCard(id){
+ const box=el('div','solo'),c=T.cards[id];const card=goldCard(id);card.disabled=false;card.onclick=null;
+ box.append(card);
+ const g=T.gear.indexOf(id),owner=match.hands.findIndex(h=>h.includes(id));
+ const where=g>=0?T.names[+match.pc[g]-1]+' · '+kinds[g]:
+   id===T.virtual?'技能产生的虚拟牌，不进入牌堆':owner!==-1?T.names[owner]+' · 手牌':match.discard.includes(id)?'弃牌堆':'摸牌堆';
+ popup(T.label(id),box,el('p','',where+(id===T.virtual?'':'　实体牌 #'+(id+1))));
+}
+function showSeat(i){
+ const h=match.hands[i],head=el('div','popHero'),img=el('img','heroZoom'),text=el('div');
+ img.src=pic(heroes[i]);img.alt=T.names[i];
+ text.append(el('b','',skills[i]),el('p','',seatInfo[i]),el('p','','体力 '+match.hp[i]+' / '+T.hp0[i]));
+ if(i===1||i===4)text.append(el('p','',i===1?'忍 '+match.a:'暴怒 '+match.rage));
+ const eq=T.gear.filter((x,j)=>Number(match.pc[j])===i+1);
+ head.append(img,text);
+ popup((i+1)+' 号位 · '+T.names[i],head,el('b','','手牌 · '+h.length),stackOf(h),el('b','','装备 · '+eq.length),stackOf(eq));
+}
+function showHelp(){
+ const help=[
+ '这是一张执行已编译程序的牌桌。六人按照装备跳转表操作，所有手牌对调试者可见。点武将查看手牌和装备，点卡牌放大，点顶部牌堆查看剩余顺序。',
+ '每按一次底部按钮就向前推进。动作走一次结算，包含伤害、治疗、标记和空阶段。一张牌停在下次摸牌、移交、弃牌、虚拟决斗或移装备，若此轮已无牌可移动则跨到下一轮或停机。',
+ '阶段完成当前阶段。回合走完一名武将。整轮走到张郃结束。金色阶段条标记接下来要执行的位置，中间显示刚才的动作。战报保留最近 180 个事件。',
+ '自动按选中的粒度播放，倍率可以随时调整。空格播放或暂停，方向键左右回退和前进。快进直接执行到停机或计算上限。一次跳过超过 20 万轮时会按对应布局与标记重新配手牌。',
+ '点编辑程序可以修改源码、导出编译结果。轮中进入编辑器会看到本轮开始时的寄存器快照。尚未修改源码时可以原样返回。编译会创建新局面。',
+ 'SGS·C 2.0 · 使用身份局 161 张牌的演示牌序，固定种子洗牌。五件装备记录位置，忍和暴怒记录数值。模拟范围限于本程序对应的技能和选牌策略。'
+ ];
+ popup('推演说明',...help.map(s=>el('p','',s)));
+}
+function listLine(e){
+ const row=el('div','record');
+ row.append(el('small','','第 '+fmt(e.round)+' 轮 · '+T.phases[e.phase]+'阶段'),
+     el('b','',T.names[e.who]+' '));
+ if(e.skill)row.append(el('i','','〖'+e.skill+'〗 '));
+ row.append(el('span','',e.msg));return row;
+}
+function equipButton(g,slot=false){
+ const card=T.cards[T.gear[g]],b=el('button',slot?'':'namegear');
+ const thumb=el('span','eqpic');
+ thumb.style.backgroundImage='url("'+pic(weapons[g])+'")';
+ b.append(thumb);
+ if(slot||match.pc.split('').filter(x=>x===match.pc[g]).length<2)b.append(el('span','',card.name));
+ b.title=card.name+' · '+kinds[g];b.setAttribute('aria-label',b.title);
+ if(slot)b.append(el('span','',card.suit+card.rank));
+ b.onclick=()=>showCard(card.id);return b;
+}
+function renderHero(i,active){
+ const t=match,seat=$('pos'+i);
+ const box=el('div','seatbox'+(active===i?' acting':''));
+ const portrait=el('button','portrait');portrait.title='查看'+T.names[i]+'的手牌和装备';
+ portrait.setAttribute('aria-label',T.names[i]+' · 手牌 '+t.hands[i].length+' · 体力 '+t.hp[i]);
+ portrait.onclick=()=>showSeat(i);
+ const img=el('img');img.src=pic(heroes[i]);img.alt=T.names[i];
+ const camp='魏神群群神魏'[i],hp=el('span','gems');
+ for(let h=0;h<T.hp0[i];h++)hp.append(el('i',h<t.hp[i]?'':'lost'));
+ const band=el('span','skillband');band.append(el('i',i?'':'lord',i?String(i+1):'主'),el('span','',skills[i]));
+ portrait.append(img,el('span','camp '+(camp==='神'?'god':camp==='群'?'gray':''),camp),
+   el('span','vname'+(i===1?' long':''),T.names[i]),hp,el('span','handcount',t.hands[i].length),band);
+ if(i===1||i===4)portrait.append(el('span','marktoken'+(i===4?' fire':''),i===1?'忍 '+t.a:'怒 '+t.rage));
+ box.append(portrait);
+ const list=T.gear.map((x,g)=>g).filter(g=>Number(t.pc[g])===i+1);
+ if(i&&list.length){
+  const bar=el('div','equipline'+(list.length>1?' multi':''));
+  for(const g of list)bar.append(equipButton(g));box.append(bar);
+ }
+ seat.replaceChildren(box);
+}
+function renderHand(){
+ const t=match,h=t.hands[watch],rack=$('rack');
+ const cards=h.map(x=>goldCard(x));
+ const size=Math.max(1,h.length);rack.style.setProperty('--count',size);
+ if(size>=5)cards.forEach(c=>c.classList.add('packed'));
+ rack.replaceChildren(...cards);
+ $('slots').replaceChildren(...kinds.map((kind,i)=>{
+   if(Number(t.pc[i])===watch+1)return equipButton(i,true);
+   const b=el('button','',kind);b.disabled=true;return b;
+ }));
+}
+function focusEvent(p,t){
+ const center=$('focusArea'),current=p.rows[t.base.pc],done=T.halted(p,t);
+ const n=done?null:T.plan(p,t.base)[t.index],prev=t.last;
+ let title='',detail='',next='',card;
+ if(done){
+   const answer=S.result(p,t.base);
+   title=answer===null?'推演结束':'返回 '+answer;
+   detail='已执行 '+fmt(t.base.round)+' 轮 · 布局 '+t.pc;
+ }else{
+   next='接下来 · '+T.names[n.who]+' · '+T.phases[n.phase]+'阶段';
+   if(!prev){
+    title=t.base.round?'继续推演':'张辽先行';
+    detail=(t.base.round?'已完成 '+fmt(t.base.round)+' 轮':'点击「一张牌」看突袭，或按自动播放');
+    if(current.op==='A+'&&!t.base.round)detail='点击「一张牌」查看摸牌，或按自动播放';
+   }else{
+    title=prev.skill||({gear:'巧变',draw:'摸牌',discard:'弃牌',hurt:'受伤',heal:'回复',test:'判零'}[prev.kind])||T.phases[prev.phase]+'阶段';
+    detail=T.names[prev.who]+' · '+prev.msg;
+    card=prev.card;
+    if(prev.phase===5&&prev.who===5){
+     const move=t.log.slice().reverse().find(x=>x.kind==='gear'&&x.round===prev.round);
+     if(move){title='巧变';detail=move.msg;card=move.card;}
+    }
+   }
+ }
+ center.className='center'+(card===undefined?'':' hasCard');
+ const spot=el('div','spot');spot.append(el('div','eventTitle',title),el('div','eventText',detail),el('div','nextAction',next));
+ if(card===undefined)center.replaceChildren(spot);else center.replaceChildren(goldCard(card),spot);
+ paint('currentHero',done?'已停机':T.names[n.who]);
+ $('phases').replaceChildren(...T.phases.map((name,i)=>el('span',n&&n.phase===i?'this':'',name)));
+ return n;
+}
+function refreshActions(){
+ const locked=dirty||busy,done=match&&T.halted(program,match);
+ for(const [key,id] of Object.entries(controlsByUnit)){
+  const btn=$(id);btn.disabled=locked||done;
+  btn.className=key===unit?'picked':'';btn.setAttribute('aria-pressed',String(key===unit));
+ }
+ $('sgBack').disabled=locked||!history.length;
+ $('sgReset').disabled=locked;
+ $('sgStmt').disabled=locked||done;
+ $('sgFast').disabled=dirty||done;
+ $('auto').disabled=locked||done;
+ $('gotoLab').disabled=busy;
+ $('demos').disabled=busy;
+ paint('auto',playing?'Ⅱ 暂停':'▶ 自动');
+ $('auto').title='自动 · '+unitNames[unit];
+ paint('sgFast',busy?'停止':'快进');
+}
+function renderRoom(notice=''){
+ if(!match||$('arena').hidden)return;
+ const t=match,p=program,r=p.rows[t.base.pc],done=T.halted(p,t);
+ const n=focusEvent(p,t);
+ for(let i=0;i<6;i++)renderHero(i,n?n.who:-1);
+ renderHand();
+ paint('leftDeck',t.deck.length);paint('leftWaste',t.discard.length);
+ paint('wash','洗牌 '+t.washes+' 次 · 已过 '+fmt(t.base.round)+' 轮');
+ paint('sgRound',fmt(t.base.round+(done?0:1)));paint('sgPC',t.pc);paint('sgA',t.a);paint('sgB',t.rage);
+ paint('sgLine','L'+r.line+' · '+S.desc[r.op]);
+ if(sourceCache!==p){
+  sourceCache=p;const rows=p.source.split('\n').map((code,i)=>{
+   const row=el('div','sourceRow');row.append(el('em','',i+1),el('span','',code));
+   return row;
+  });
+  $('snippet').replaceChildren(...rows);
+ }
+ const snippets=$('snippet');
+ let j=0;for(const node of snippets.children){j++;node.className='sourceRow'+(j===r.line?' hit':'');}
+ const target=snippets.children[r.line-1];
+ if(target)snippets.scrollTop=Math.max(0,(r.line-1)*target.offsetHeight-snippets.clientHeight/2+12);
+ const vals=t.index?null:S.decode(p,t.base),ans=S.result(p,t.base);
+ paint('sgVars',vals?[...p.names.map((x,i)=>x+' = '+vals[i]),...(ans!==null?['return '+ans]:[])].join('　')||'无变量':'L'+r.line+' 执行中 · '+S.desc[r.op]+' · '+t.pc);
+ const entries=t.log.filter(e=>e.kind!=='pass'||e===t.last||e.phase===0).slice(-26);
+ $('sgFeed').replaceChildren(...(entries.length?entries.map(listLine):[el('div','record',done?'已停机':'牌局就绪 · 轮到张辽。点击武将可查手牌和装备。'),el('div','record',S.rules[r.op])]));
+ const feed=$('sgFeed');feed.scrollTop=feed.scrollHeight;
+ paint('sgStage',n?T.names[n.who]+' · '+T.phases[n.phase]:'终止布局');
+ paint('sgNote',fastHint||notice||(t.reshaped?'长距离快进后已重配手牌。':done?'推演结束。可回退或重置。':(playing?'播放中 · ':'步进 · ')+unitNames[unit]+'　'+(r.to.length?'本轮目标 '+r.to[S.pick(r,t.base)]:'')+'　'+(n?'下一动作：'+(n.skill||n.msg):'')));
+ refreshActions();
+}
+function clearFlight(){if(flight){flight.remove();flight=null;}}
+function fly(e){
+ if(!e||e.card===undefined||!document.body.animate||typeof matchMedia!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const xy=j=>{
+  const q=$(j==='deck'?'stock':j==='discard'?'waste':'pos'+j).getBoundingClientRect();
+  return [q.left+q.width/2-33,q.top+q.height/2-44];
+ };
+ const a=xy(e.from),b=xy(e.to),node=goldCard(e.card);node.classList.add('flight');
+ node.style.left='0';node.style.top='0';$('arena').append(node);flight=node;
+ const at=(x,y,r,s)=>'translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+s+')';
+ const anim=node.animate([{transform:at(...a,-9,.6),opacity:.25},
+  {transform:at((a[0]+b[0])/2,(a[1]+b[1])/2-27,5,1.14),opacity:1,offset:.48},
+  {transform:at(...b,0,.6),opacity:.1}],{duration:playing?Math.min(470,Number($('speed').value)*.83):450,easing:'ease-in-out'});
+ anim.onfinish=()=>{node.remove();if(flight===node)flight=null;};
+}
+function stepRoom(key){
+ if(busy||dirty||halted())return;
+ clearFlight();unit=key;fastHint='';saveState();
+ match=T.step(program,match,key);
+ state=match.base;
+ if(halted())pausePlay();
+ renderRoom();fly(match.last);
+}
+function playToggle(){
+ if(playing){pausePlay();renderRoom();return;}
+ if(busy||dirty||halted())return;
+ playing=true;
+ const tick=()=>{
+  if(!playing)return;
+  stepRoom(unit);
+  if(playing)timer=setTimeout(tick,Number($('speed').value));
+ };
+ tick();
+}
+function initRoom(){
+ for(const [key,id] of Object.entries(controlsByUnit))$(id).onclick=()=>{pausePlay();stepRoom(key);};
+ $('speed').value='1000';$('auto').onclick=playToggle;
+ $('sgBack').onclick=()=>{pausePlay();$('back').onclick();};
+ $('sgReset').onclick=()=>{pausePlay();$('reset').onclick();};
+ $('sgStmt').onclick=()=>{pausePlay();advance(true);};
+ $('sgFast').onclick=()=>{pausePlay();advance(false);};
+ $('sgLog').onclick=()=>{
+  const r=match.last?.round,events=match.log.filter(e=>e.round===r);
+  popup('第 '+(r||1)+' 轮 · 逐动作记录',...(events.length?events.map(listLine):[el('p','','尚无记录。')]));
+ };
+ $('sgHelp').onclick=showHelp;
+ $('stock').onclick=()=>popup('牌堆 · '+match.deck.length,el('p','','从上到下显示，第一张是下一张摸到的牌。'),stackOf([...match.deck].reverse()));
+ $('waste').onclick=()=>popup('弃牌堆 · '+match.discard.length,el('p','','最近弃置的牌排在前面。'),stackOf([...match.discard].reverse()));
+ $('closePop').onclick=()=>$('sgDialog').close();
+ $('sgDialog').onclick=e=>{if(e.target===$('sgDialog'))$('sgDialog').close();};
+ for(let i=0;i<examples.length;i++){
+  const o=el('option','',examples[i].title);o.value=i;$('demos').append(o);
+ }
+ const own=el('option','','自定义程序');own.value='custom';own.disabled=true;$('demos').append(own);
+ $('demos').onchange=()=>{pausePlay();$('examples').value=$('demos').value;sample();};
+ $('gotoLab').onclick=()=>{
+  pausePlay();clearFlight();$('arena').hidden=true;$('lab').hidden=false;
+  draw(match.index?'牌桌已暂停。下方展示本轮开始时的状态，返回可继续逐张执行。':'');
+  if(typeof window!=='undefined')window.scrollTo(0,0);
+ };
+ $('toGame').onclick=()=>{
+  if(busy)return;
+  if(dirty)compile();
+  if(dirty)return;
+  $('lab').hidden=true;$('arena').hidden=false;renderRoom();
+  if(typeof window!=='undefined')window.scrollTo(0,0);
+ };
+ if(document.addEventListener)document.addEventListener('keydown',e=>{
+  if($('arena').hidden||$('sgDialog').open||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+  if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();playToggle();}
+  else if(e.key==='ArrowRight'){e.preventDefault();pausePlay();stepRoom(unit);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();if(!$('sgBack').disabled)$('sgBack').click();}
+ });
+}
+
 $('common').textContent=S.shared;
 for(let i=0;i<examples.length;i++){
   const o=el('option','',examples[i].title);o.value=i;$('examples').append(o);
@@ -599,9 +1293,11 @@ function controls(){
   for(const k of ['step','stmt'])$(k).disabled=dirty||busy||halted();
   $('run').disabled=dirty||halted();
   $('run').textContent=busy?'暂停':'运行到停机';
-  $('compile').disabled=busy;
+  $('compile').disabled=busy;$('toGame').disabled=busy;
+  $('toGame').textContent=dirty?'编译并入局':'返回牌桌';
+  if(match)refreshActions();
 }
-function stop(){busy=false;epoch++;}
+function stop(){busy=false;epoch++;pausePlay();clearFlight();}
 function invalidate(){
   stop();dirty=true;$('error').hidden=true;status('待编译','warn');$('hint').textContent='修改后请重新编译';
   $('mode').textContent='';$('boundary').textContent='';$('vars').replaceChildren(el('span','muted','编译后显示初始标记与变量。'));
@@ -682,12 +1378,14 @@ function draw(message=''){
     $('jump').textContent=(row.to.length>1?(j?'正数分支 · ':'零分支 · '):'')+'张郃搬'+S.items[m.slot]+'，'+S.seats[m.from-1]+' → '+S.seats[m.to-1]+'，进入 '+to;
   }
   $('live').textContent=message;
-  status(h?'已停机':busy?'运行中':state.round?'已暂停':'已编译');controls();
+  status(h?'已停机':busy?'运行中':state.round?'已暂停':'已编译');controls();renderRoom(message);
 }
 function compile(){
   stop();
   try{
-    const p=S.compile(src.value);program=p;state=S.initial(p);dirty=false;history=[];
+    const p=S.compile(src.value);program=p;state=S.initial(p);dirty=false;history=[];match=T.initial(p);fastHint='';
+    const demo=examples.findIndex(x=>x.source===src.value);
+    $('demos').value=demo<0?'custom':String(demo);
     $('error').hidden=true;
     $('mode').textContent=p.mode==='direct'?'直接编码':'素数指数编码';
     const st=p.stats;
@@ -702,8 +1400,9 @@ function compile(){
     if(e.line)mark(0,e.line,true);
   }
 }
-function saveState(){history.push(state);if(history.length>100)history.shift();}
+function saveState(){history.push({state,match});if(history.length>100)history.shift();}
 function advance(statement){
+  clearFlight();fastHint="";
   if(busy){stop();draw('已暂停，可从当前局面继续。');return;}
   if(dirty||halted())return;
   const token=++epoch;saveState();busy=true;controls();status('运行中');
@@ -713,7 +1412,8 @@ function advance(statement){
     if(epoch!==token)return;
     try{
       const res=S.run(program,state,budget-(state.round-first),{statement,work:10000});
-      state=res.state;skipped+=res.skipped;
+      match=T.seek(program,match,res.state);state=res.state;skipped+=res.skipped;
+      if(match.reshaped)fastHint='长距离快进后已重配手牌，布局和标记保持精确。';
       const hit=state.round-first>=budget;
       if(res.halted||hit||statement&&program.rows[state.pc].op==='J'){
         stop();draw(hit&&!res.halted?'达到本次轮数上限，尚未停机。':skipped?'已合并等价循环，共跳过 '+fmt(skipped)+' 轮。':'');return;
@@ -736,11 +1436,11 @@ src.onkeydown=e=>{
   if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();src.setRangeText('    ',src.selectionStart,src.selectionEnd,'end');invalidate();}
 };
 $('compile').onclick=compile;
-$('step').onclick=()=>{saveState();state=S.step(program,state);draw();};
+$('step').onclick=()=>{saveState();match=T.step(program,match,'round');state=match.base;draw();};
 $('stmt').onclick=()=>advance(true);
 $('run').onclick=()=>advance(false);
-$('reset').onclick=()=>{stop();history=[];state=S.initial(program);draw();};
-$('back').onclick=()=>{if(history.length){state=history.pop();draw();}};
+$('reset').onclick=()=>{stop();history=[];state=S.initial(program);match=T.initial(program);fastHint='';draw();};
+$('back').onclick=()=>{if(history.length){clearFlight();({state,match}=history.pop());fastHint='';draw();}};
 $('help').onclick=()=>{$('manual').open=true;$('manual').scrollIntoView({block:'start',behavior:'smooth'});};
 $('locate').onclick=()=>{$('search').value='';table();focusRow(true);};
 $('search').oninput=table;
@@ -762,6 +1462,6 @@ $('upload').onchange=async()=>{
   }catch(e){$('error').textContent=e.message;$('error').hidden=false;}
   $('upload').value='';
 };
-$('examples').value='0';sample();
+initRoom();$('examples').value='0';sample();
 })();
 </script></body></html>

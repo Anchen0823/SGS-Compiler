@@ -19,10 +19,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 @media(max-width:930px){.layout{grid-template-columns:minmax(0,1fr)}main,.bar{padding-left:18px;padding-right:18px}.edit{min-height:285px}.toolbar{position:static}.editor{min-height:auto}.vm{padding-bottom:16px}.intro{padding:16px 0}.intro .muted{font-size:13px}}
 @media(max-width:550px){main,.bar{padding-left:10px;padding-right:10px}.bar{gap:6px;min-height:54px}.brand{gap:7px}.brand svg{width:27px;height:27px}.brand span{font-size:14px;padding-left:7px}.brand b{font-size:18px}.bar button{font-size:12px;padding:6px}.heading{padding:12px}.intro{gap:9px}.intro .buttons{width:100%}.intro select{flex:1;max-width:calc(100% - 88px)}.intro h1{font-size:21px}.layout{gap:12px}.edit{--lh:23px;--ef:14px;min-height:243px}.gutter{width:32px}.syntax,.source{left:32px;width:calc(100% - 32px);padding:12px 9px}.gutter{padding-top:12px}.vars{padding:10px 12px;min-height:65px}.vm{padding:0 11px 12px}.vm .heading{padding:12px 0}.metric{padding:8px}.metrics{gap:5px}.metric span{font-size:11px}.metric b{font-size:18px}.board :is(td,th):first-child{width:61px}.board td,.board th{font-size:11px;height:26px}.board th{line-height:1.2}.toolbar button{font-size:13px;padding:8px 7px}.stats{gap:8px}.data th,.data td{padding:8px}.inrow{padding:0 12px 10px}.wide{margin:12px 0}.wide .buttons{gap:5px}.wide .heading{gap:7px}.search{width:132px}.actions-right{margin-left:0}.editfoot{padding:8px 11px}.legend{padding:10px 12px}}
 footer a{color:var(--teal);text-underline-offset:3px}
+/*TABLECSS*/
 </style>
 </head>
 <body>
-<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#007565"/><path d="M10 11h16M12 20h17M10 29h17" stroke="white" stroke-width="3.3" stroke-linecap="round"/><circle cx="30" cy="10" r="3.4" fill="#a7f3ce"/></svg><b>SGS·C</b><span>三国杀编译器</span></div><div class="buttons"><button id="help" class="flat">语法手册</button><button id="save">保存源码</button></div></div></header>
+<!--TABLE-->
+<div id="lab" hidden>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#007565"/><path d="M10 11h16M12 20h17M10 29h17" stroke="white" stroke-width="3.3" stroke-linecap="round"/><circle cx="30" cy="10" r="3.4" fill="#a7f3ce"/></svg><b>SGS·C</b><span>三国杀编译器</span></div><div class="buttons"><button id="toGame" class="accent">返回牌桌</button><button id="help" class="flat">语法手册</button><button id="save">保存源码</button></div></div></header>
 <main>
 <div class="row intro"><div><h1>把代码编译成三国杀局面</h1><p class="muted">五件装备记录执行位置，忍和暴怒保存数据。每轮由张郃移动一件装备。</p></div><div class="buttons actions-right"><select id="examples" aria-label="程序示例"></select><button id="import">打开文件</button><input type="file" id="upload" accept=".sgs,.txt" hidden></div></div>
 <div class="layout">
@@ -59,7 +62,7 @@ footer a{color:var(--teal);text-underline-offset:3px}
 <li>「忍 +1」时司马懿从两张摸到四张，弃一得忍。其他行被突袭后只有一张，摸至三张。「忍 −1」时尚无完杀才发动极略取得完杀。</li>
 <li>「暴怒 +1」由离间制造一次决斗，目标神吕布不出杀，受伤后由华佗补回。两轮增加两枚才相当于第二计数器加一。「暴怒 −2」时神吕布尚无无双才发动无前，目标张辽。</li>
 <li>测试行不改变标记，分别按零或正数跳转。中间移位只维持手牌循环和搬动装备。每次移动保证只有一个数字变化。返回行读取数据，常量返回值直接记在该行。</li></ol>
-<p>每个程序生成自己的只读策略表。JSON 含起始状态、策略、编码和源码，策略 CSV 用于查看跳转，逐轮 CSV 从初始局面记录每一轮的动作和前后状态，最多 10,000 轮或约 400 万字符。模型允许无限记数，需要六人按表操作。这里模拟手牌循环所对应的标记和装备变化，未连接实际游戏客户端。</p></details>
-</section><footer class="small">SGS·C 1.0　·　六人身份局抽象模型　·　本地运行　·　<a href="https://github.com/Anchen0823/SGS-Compiler" target="_blank" rel="noopener noreferrer">GitHub 源码</a></footer></main>
+<p>每个程序生成自己的只读策略表。JSON 含起始状态、策略、编码和源码，策略 CSV 用于查看跳转，逐轮 CSV 从初始局面记录每一轮的动作和前后状态，最多 10,000 轮或约 400 万字符。模型允许无限记数，需要六人按表操作。牌桌拆解为六名武将各六个阶段，并对每张实体牌跟踪去向，未连接实际游戏客户端。</p></details>
+</section><footer class="small">SGS·C 2.0　·　六人身份局抽象模型　·　本地运行　·　<a href="https://github.com/Anchen0823/SGS-Compiler" target="_blank" rel="noopener noreferrer">GitHub 源码</a></footer></main></div>
 <script>/*COMPILER*/</script>
 <script>/*APP*/</script></body></html>
