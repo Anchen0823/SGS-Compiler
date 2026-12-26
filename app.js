@@ -141,7 +141,6 @@ function compile(){
   try{
     const p=S.compile(src.value);program=p;state=S.initial(p);dirty=false;history=[];match=T.initial(p);fastHint='';
     const demo=examples.findIndex(x=>x.source===src.value);
-    demoName=examples[demo]?.name||'custom';
     $('demos').value=demo<0?'custom':String(demo);
     $('error').hidden=true;
     $('mode').textContent=p.mode==='direct'?'直接编码':'素数指数编码';

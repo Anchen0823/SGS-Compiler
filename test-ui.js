@@ -41,8 +41,9 @@ async function main(){
  assert.equal($('rows').children.length,12);
  assert.equal($('rack').children.length,4);assert.equal($('sgPC').textContent,'12345');
  const focus=()=>$('focusArea').textContent;
- const key='忍 = x（剩余次数）暴怒 ÷ 2 = y（当前值）';
- assert.equal(focus(),'加法 · 4 + 3'+key);
+ const mast=html.slice(html.indexOf('<div class="mast">'),html.indexOf('<div class="hall">'));
+ assert.match(mast,/忍标记 = 寄存器 A[\s\S]*暴怒标记 ÷ 2 = 寄存器 B/);
+ assert.equal(focus(),'');
  assert.equal($('sgFeed').textContent,'');
  tap('sgHelp');assert.match($('popContent').textContent,/空格/);tap('closePop');
  for(let i=0;i<11;i++)tap('byRound');
@@ -59,11 +60,11 @@ async function main(){
  tap('waste');tap('closePop');tap('sgReset');tap('byEvent');
  tap('gotoLab');assert($('arena').hidden);tap('toGame');assert(!$('arena').hidden);
  tap('sgReset');$('auto').click();$('auto').click();flush();assert.equal($('auto').textContent,'▶ 自动');
- tap('sgFast');assert.equal(focus(),'返回 7'+key);
+ tap('sgFast');assert.equal(focus(),'返回 7');
  assert.equal($('sgPC').textContent,'42245');assert.equal($('sgB').textContent,'14');
- for(const [i,result,labels] of [[1,18,'忍 = n暴怒 ÷ 2 = result'],[2,1,'忍 = n'],[3,3,'忍存储变量暴怒用于临时运算']]){
+ for(const [i,result] of [[1,18],[2,1],[3,3]]){
    $('demos').value=String(i);$('demos').onchange();
-   assert.ok(focus().endsWith(labels));tap('sgFast');assert.equal(focus(),'返回 '+result+labels);
+   assert.equal(focus(),'');tap('sgFast');assert.equal(focus(),'返回 '+result);
  }
  $('demos').value='0';$('demos').onchange();tap('sgFast');
  tap('sgBack');tap('sgReset');tap('gotoLab');
@@ -92,7 +93,7 @@ async function main(){
  $('run').click();assert.equal($('run').textContent,'暂停');tap('run');assert.equal($('ticks').textContent,'0 轮');
  tap('run');assert.equal($('op').textContent,'返回 0');
  src('let 数 = 2;\n数 += 10;\nreturn 数;');tap('run');assert.equal($('op').textContent,'返回 12');
- tap('toGame');assert.equal(focus(),'返回 12忍 = 数');tap('gotoLab');
+ tap('toGame');assert.equal(focus(),'返回 12');tap('gotoLab');
  src('let x=1; while(x){}');tap('run');assert.match($('live').textContent,/上限/);
  console.log('Offline UI logic: examples, editor, errors, navigation, filters, pause, limits, downloads passed');
 }

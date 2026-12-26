@@ -7,7 +7,7 @@ const T=Tabletop, heroes=['zhangliao','simayi','diaochan','huatuo','lvbu','zhang
   controlsByUnit={event:'byEvent',card:'byCard',phase:'byPhase',turn:'byTurn',round:'byRound'},
   unitNames={event:'动作',card:'单牌',phase:'阶段',turn:'回合',round:'整轮'},
   seatInfo=['主公。除增加忍的指令外，摸牌阶段用突袭获得神司马懿的一张手牌。','已觉醒。弃牌阶段弃置一张牌获得一忍。用极略取得完杀消耗一忍。','增加暴怒时，弃一张牌发动离间。张辽视为对神吕布使用决斗。结束阶段不发动闭月。','神吕布受伤后，在出牌阶段弃一张手牌发动青囊，为其回复一点体力。','受到一点伤害后获得一枚暴怒。发动无前消耗两枚暴怒。','两次发动巧变，分别跳过摸牌与出牌。先取两张手牌，再移动一件装备。'];
-let match=null,unit='card',playing=false,timer=null,sourceCache=null,flight=null,fastHint='',demoName='custom';
+let match=null,unit='card',playing=false,timer=null,sourceCache=null,flight=null,fastHint='';
 const watch=0;
 const paint=(id,v)=>$(id).textContent=String(v);
 const pic=name=>'art/'+name+'.webp';
@@ -116,14 +116,6 @@ function renderHand(){
    const b=el('button','',kind);b.disabled=true;return b;
  }));
 }
-function markerLabels(p){
- if(demoName==='sum')return ['忍 = x（剩余次数）','暴怒 ÷ 2 = y（当前值）'];
- if(p.mode!=='direct')return ['忍存储变量','暴怒用于临时运算'];
- const labels=[];
- if(p.names[0])labels.push('忍 = '+p.names[0]);
- if(p.names[1])labels.push('暴怒 ÷ 2 = '+p.names[1]);
- return labels;
-}
 function focusEvent(p,t){
  const center=$('focusArea'),done=T.halted(p,t);
  const n=done?null:T.plan(p,t.base)[t.index],prev=t.last;
@@ -131,9 +123,7 @@ function focusEvent(p,t){
  if(done){
    const answer=S.result(p,t.base);
    title=answer===null?'推演结束':'返回 '+answer;
- }else if(!prev){
-   title=t.base.round?'继续推演':examples.find(e=>e.name===demoName)?.title||'张辽先行';
- }else{
+ }else if(prev){
     next='接下来 · '+T.names[n.who]+' · '+T.phases[n.phase]+'阶段';
     title=prev.skill||({gear:'巧变',draw:'摸牌',discard:'弃牌',hurt:'受伤',heal:'回复',test:'判零'}[prev.kind])||T.phases[prev.phase]+'阶段';
     detail=T.names[prev.who]+' · '+prev.msg;
@@ -144,17 +134,13 @@ function focusEvent(p,t){
     }
  }
  center.className='center'+(card===undefined?'':' hasCard');
- const spot=el('div','spot');
- spot.append(el('div','eventTitle',title));
- if(done||!prev){
-  const labels=markerLabels(p);
-  if(labels.length){
-   const key=el('div','eventText markerKey');
-   key.append(...labels.map(label=>el('span','',label)));
-   spot.append(key);
-  }
- }else spot.append(el('div','eventText',detail),el('div','nextAction',next));
- if(card===undefined)center.replaceChildren(spot);else center.replaceChildren(goldCard(card),spot);
+ if(!title)center.replaceChildren();
+ else{
+  const spot=el('div','spot');
+  spot.append(el('div','eventTitle',title));
+  if(!done)spot.append(el('div','eventText',detail),el('div','nextAction',next));
+  if(card===undefined)center.replaceChildren(spot);else center.replaceChildren(goldCard(card),spot);
+ }
  paint('currentHero',done?'已停机':T.names[n.who]);
  $('phases').replaceChildren(...T.phases.map((name,i)=>el('span',n&&n.phase===i?'this':'',name)));
  return n;
